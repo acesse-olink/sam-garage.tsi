@@ -1719,7 +1719,7 @@ function _showAdmin() { document.getElementById('adminOverlay').style.display='b
 }
 function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); { document.getElementById('adminOverlay').classList.remove('open'); }
 
-// ===================== TABS =====================
+
 var _tabs=['produtos','addprod','cats','visual','extras'];
 function switchTab(tab) {
   document.querySelectorAll('.admin-tab').forEach(function(t,i){t.classList.toggle('active',_tabs[i]===tab);});
