@@ -490,7 +490,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 <div class="admin-overlay" id="adminOverlay">
   <div class="admin-panel">
     <div class="admin-header">
-      .admin-tab:not(.active):hover{background:var(--surface2);color:var(--text)}@media(max-width:620px){.admin-overlay{padding:0}.admin-panel{min-height:100vh;border-radius:0;border:0}.admin-header{padding:14px 16px}.admin-body{padding:16px}.admin-tabs{margin:0 -2px 16px}.admin-tab{padding:10px 12px}}
+      <span class="admin-title">Sam Garage <span style="color:var(--accent)">Studio</span></span>
       <button class="admin-close" onclick="closeAdmin()">
         <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
       </button>
@@ -500,11 +500,11 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
       <div class="stats-bar" id="adminStats"></div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchTab('produtos')"<span class="admin-title">Sam Garage <span style="color:var(--accent)">Studio</span></span>
-        <button class="admin-tab" onclick="switchTab('addprod')">Produtos</button>
-        <button class="admin-tab" onclick="switchTab('cats')">Adicionar</button>
-        <button class="admin-tab" onclick="switchTab('visual')">Categorias</button>
-        <button class="admin-tab" onclick="switchTab('extras')">Aparência</button>
+        <button class="admin-tab active" onclick="switchTab('produtos')">Produtos</button>
+        <button class="admin-tab" onclick="switchTab('addprod')">Adicionar</button>
+        <button class="admin-tab" onclick="switchTab('cats')">Categorias</button>
+        <button class="admin-tab" onclick="switchTab('visual')">Aparência</button>
+        <button class="admin-tab" onclick="switchTab('extras')">Mais</button>
       </div>
 
       <!-- TAB PRODUTOS -->
