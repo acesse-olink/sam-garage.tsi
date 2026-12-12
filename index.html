@@ -1707,21 +1707,9 @@ function loginSubmit() {
 }
 document.addEventListener('keydown', function(e) {
   if (document.getElementById('loginModal').style.display==='flex'&&e.key==='Enter') loginSubmit();
-  if (e.key==='Escape') { document.getElementById('loginModal').style.display='none'; document.getElementById('adminOverlay').classList.remove('open'); }
+  if (e.key==='Escape') { document.getElementById('loginModal').style.display='none'; closeAdmin(); }
 });
-function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); {
-  function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); { var overlay=document.getElementById('adminOverlay'); if(!overlay) { showToast('Painel admin indisponível. Recarregue a página.','error'); return; } overlay.style.display='block'; overlay.classList.add('open'); try { renderAdminStats(); renderAdminProducts(); renderCatSelect(); renderColorOptions(); initToggles(); } catch(err) { console.error('Erro ao abrir o painel admin:',err); showToast('O painel abriu parcialmente. Recarregue a página.','error'); } }
-  renderAdminStats();
-  renderAdminProducts();
-  renderCatSelect();
-  renderColorOptions();
-  initToggles();
-}
-}}
-
-
-
-function switchTab(tab) {
+function _showAdmin() {  var overlay=document.getElementById('adminOverlay');  if (!overlay) return;  overlay.style.display='block';  overlay.classList.add('open');  renderAdminStats();  renderAdminProducts();  renderCatSelect();  renderColorOptions();  initToggles();}function closeAdmin() {  var overlay=document.getElementById('adminOverlay');  if (!overlay) return;  overlay.classList.remove('open');  overlay.style.display='none';}var _tabs=['produtos','addprod','cats','visual','extras'];function switchTab(tab) {
   document.querySelectorAll('.admin-tab').forEach(function(t,i){t.classList.toggle('active',_tabs[i]===tab);});
   _tabs.forEach(function(t){document.getElementById('tab-'+t).style.display=t===tab?'block':'none';});
   if(tab==='produtos'){renderAdminProducts(); renderAdminStats();}
