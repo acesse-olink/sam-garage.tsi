@@ -7,7 +7,18 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Sam Garage.tsi</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Sam Garage.tsi: produtos, acessórios e upgrades selecionados para VW Polo TSI e apaixonados por carros.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sam Garage.tsi">
+<meta property="og:title" content="Sam Garage.tsi | Acessórios e upgrades automotivos">
+<meta property="og:description" content="Produtos e upgrades selecionados para seu carro. Acesse os links e ofertas da Sam Garage.tsi.">
+<meta property="og:url" content="https://acesse-olink.github.io/sam-garage.tsi/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://acesse-olink.github.io/sam-garage.tsi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -15,7 +26,7 @@
   --border:rgba(255,255,255,0.09);--border-hover:rgba(255,255,255,0.2);
   --accent:#3a8ff0;--accent-dim:rgba(58,143,240,0.12);--accent-glow:rgba(58,143,240,0.22);
   --text:#f4f6f8;--text-muted:#9ba3ad;--text-dim:#626b75;--red:#e83a3a;--green:#3adf8a;
-  --font-d:'Bebas Neue',sans-serif;--font-b:'Barlow',sans-serif;--font-c:'Barlow Condensed',sans-serif;
+  --font-d:'Space Grotesk',sans-serif;--font-b:'Manrope',sans-serif;--font-c:'Manrope',sans-serif;
 }
 html{background:var(--bg)}
 body{font-family:var(--font-b);background:linear-gradient(180deg,#0c0f13 0%,var(--bg) 42%,#050607 100%);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
@@ -65,7 +76,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 /* SOCIALS */
 .socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.social-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text-muted);font-family:var(--font-c);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .2s}
+.social-btn{display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.045);color:var(--text-muted);font-family:var(--font-b);font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;text-decoration:none;transition:all .2s}
 .social-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 .social-btn:hover{border-color:var(--border-hover);color:var(--text);background:var(--surface2)}
 /* BANNER DESTAQUE */
@@ -271,8 +282,8 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .tp-main{flex:1;display:flex;flex-direction:column;gap:3px}
 .tp-bar{height:8px;border-radius:3px}
 .tp-bar2{height:6px;border-radius:3px;width:70%}
-.theme-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text);text-align:center}
-.banner-size-btn{padding:7px 4px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text-muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.5px;cursor:pointer;transition:all .2s;text-align:center}
+.theme-name{font-family:var(--font-c);font-size:12px;font-weight:700;letter-spacing:.2px;color:var(--text);text-align:center}
+.banner-size-btn{padding:7px 4px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text-muted);font-family:var(--font-c);font-size:12px;font-weight:700;letter-spacing:.2px;cursor:pointer;transition:all .2s;text-align:center}
 .banner-size-btn:hover{border-color:var(--border-hover);color:var(--text)}
 .banner-size-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .drag-item{cursor:grab;user-select:none}
@@ -342,16 +353,16 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .banner-sub{font-size:13px;opacity:.72}
 .banner-destaque>svg{width:0;height:0}
 .banner-destaque::after{display:none}
-.catalog{position:relative;width:100vw;left:50%;margin-left:-50vw;padding:34px max(22px,calc((100vw - 1180px)/2 + 22px)) 48px;background:#f2f2f2;color:#111}
-.catalog::before{content:'';position:absolute;top:-13px;left:calc(50% - 13px);width:26px;height:26px;background:#f2f2f2;transform:rotate(45deg)}
+.catalog{--catalog-bg:#e5e5e5;--category-bg:#fff;--category-text:#111;--category-active-bg:#111;--category-active-text:#fff;--product-btn-bg:#111;--product-btn-text:#fff;position:relative;width:100vw;left:50%;margin-left:-50vw;padding:34px max(22px,calc((100vw - 1180px)/2 + 22px)) 48px;background:var(--catalog-bg);color:#111;transition:background .25s}
+.catalog::before{content:'';position:absolute;top:-13px;left:calc(50% - 13px);width:26px;height:26px;background:var(--catalog-bg);transform:rotate(45deg)}
 .catalog .divider{margin:0 0 20px}
 .catalog .divider-line{background:#d4d4d4}
 .catalog .divider-label{color:#181818;font-size:16px;font-weight:700;letter-spacing:.5px}
 .category-filters{display:flex;justify-content:flex-start;gap:10px;overflow-x:auto;padding:0 0 20px;scrollbar-width:none}
 .category-filters::-webkit-scrollbar{display:none}
-.category-chip{display:inline-flex;align-items:center;justify-content:center;min-width:max-content;padding:11px 22px;border-radius:999px;background:#393939;color:#fff;text-decoration:none;font-family:var(--font-c);font-size:14px;font-weight:700;text-transform:uppercase;transition:background .2s,transform .2s}
+.category-chip{display:inline-flex;align-items:center;justify-content:center;min-width:max-content;padding:11px 22px;border-radius:999px;background:var(--category-bg);color:var(--category-text);text-decoration:none;font-family:var(--font-c);font-size:14px;font-weight:800;text-transform:uppercase;transition:background .2s,color .2s,transform .2s;box-shadow:0 2px 8px rgba(0,0,0,.07)}
 .category-chip{border:0;cursor:pointer}
-.category-chip:hover,.category-chip:focus-visible,.category-chip.active{background:#1052ef;transform:translateY(-2px)}
+.category-chip:hover,.category-chip:focus-visible,.category-chip.active{background:var(--category-active-bg);color:var(--category-active-text);transform:translateY(-2px)}
 #productsContainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .product-group{min-width:0;margin:0 0 4px;scroll-margin-top:20px}
 .group-toggle{display:none}
@@ -366,7 +377,8 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .prod-name{font-family:var(--font-b);font-size:15px;font-weight:800;color:#111;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .prod-cat{color:#686868;font-size:10px;letter-spacing:.8px}
 .prod-card .link-desc{font-size:11px;color:#777;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prod-arrow{justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;background:#1052ef;color:#fff;border-radius:999px;font-family:var(--font-c);font-weight:700;font-size:12px;text-transform:uppercase}
+.prod-arrow{justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;background:var(--product-btn-bg);color:var(--product-btn-text);border-radius:999px;font-family:var(--font-c);font-weight:800;font-size:12px;text-transform:uppercase;transition:filter .2s,transform .2s}
+.prod-arrow:hover{filter:brightness(.9);transform:translateY(-1px)}
 .prod-arrow::before{content:'Ver produto'}
 .prod-arrow svg{display:none}
 .footer{max-width:520px;margin-inline:auto}
@@ -465,7 +477,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
   <footer class="footer footer-tap" id="footerTap" style="position:relative">
     <div class="footer-logo" id="footerLogo">Sam Garage.tsi</div>
     <p class="footer-note" id="footerNote">2025 · Todos os direitos reservados</p>
-    <button onclick="showLoginModal()" style="position:absolute;bottom:0;right:0;background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-dim)'">
+    <button onclick="showLoginModal()" style="position:absolute;bottom:0;right:0;background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--text-dim);font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.3px;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-dim)'">
       <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
       ADMIN
     </button>
@@ -613,6 +625,16 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
         </div>
 
         <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
+          <p class="form-label" style="margin-bottom:10px">Cores do catálogo</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group"><label class="form-label" for="p-catalog-bg">Fundo cinza</label><input class="form-input" id="p-catalog-bg" type="color" value="#e5e5e5" style="height:42px;padding:4px"></div>
+            <div class="form-group"><label class="form-label" for="p-category-bg">Botão branco</label><input class="form-input" id="p-category-bg" type="color" value="#ffffff" style="height:42px;padding:4px"></div>
+            <div class="form-group"><label class="form-label" for="p-category-active">Categoria selecionada</label><input class="form-input" id="p-category-active" type="color" value="#111111" style="height:42px;padding:4px"></div>
+            <div class="form-group"><label class="form-label" for="p-product-button">Botão de produto</label><input class="form-input" id="p-product-button" type="color" value="#111111" style="height:42px;padding:4px"></div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
           <p class="form-label" style="margin-bottom:10px">Tema</p>
           <div class="form-group">
             <label class="form-label">Cor de destaque</label>
@@ -667,6 +689,12 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
           <div class="form-group">
             <label class="form-label">WhatsApp (opcional)</label>
             <input class="form-input" id="p-whatsapp" type="url" placeholder="https://wa.me/...">
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px">
+            <p class="form-label" style="margin-bottom:8px">Acesso admin e recuperação</p>
+            <p style="font-size:11px;color:var(--text-dim);line-height:1.5;margin-bottom:10px">Esses contatos serão incluídos no JSON público do site. O pedido de recuperação abre uma mensagem para você; a troca automática de senha precisa de autenticação em servidor.</p>
+            <div class="form-group"><label class="form-label">E-mail de recuperação</label><input class="form-input" id="p-admin-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
+            <div class="form-group"><label class="form-label">WhatsApp de recuperação (com DDI e DDD)</label><input class="form-input" id="p-admin-whatsapp" type="tel" inputmode="tel" placeholder="5511999999999"></div>
           </div>
         </div>
 
@@ -817,12 +845,16 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
     <div style="width:48px;height:48px;border-radius:50%;background:rgba(58,143,240,0.15);border:1px solid rgba(58,143,240,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
       <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:#3a8ff0;stroke-width:2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
     </div>
-    <p style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:#fff;margin-bottom:4px;">ACESSO ADMIN</p>
+    <p style="font-family:var(--font-d);font-size:20px;font-weight:700;letter-spacing:1px;color:#fff;margin-bottom:4px;">ACESSO ADMIN</p>
     <p style="font-size:12px;color:#555;margin-bottom:18px;">Sam Garage.tsi</p>
     <input id="loginInput" type="password" placeholder="Digite a senha" style="width:100%;padding:11px 14px;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:15px;outline:none;margin-bottom:8px;letter-spacing:2px;" onfocus="this.style.borderColor='#3a8ff0'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
     <p id="loginError" style="display:none;font-size:12px;color:#e83a3a;margin-bottom:8px;">Senha incorreta.</p>
-    <button onclick="loginSubmit()" style="width:100%;padding:12px;background:#3a8ff0;border:none;border-radius:10px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-bottom:8px;">Entrar</button>
-    <button onclick="document.getElementById('loginModal').style.display='none'" style="width:100%;padding:9px;background:none;border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#555;font-family:'Barlow Condensed',sans-serif;font-size:12px;cursor:pointer;">Cancelar</button>
+    <button onclick="loginSubmit()" style="width:100%;padding:12px;background:#3a8ff0;border:none;border-radius:10px;color:#fff;font-family:var(--font-b);font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;margin-bottom:8px;">Entrar</button>
+    <div id="loginRecovery" style="display:none;gap:8px;margin:4px 0 10px">
+      <button onclick="requestAdminRecovery('email')" style="flex:1;padding:9px;background:#171717;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#ddd;font-family:var(--font-b);font-size:12px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:4px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-mail</button>
+      <button onclick="requestAdminRecovery('whatsapp')" style="flex:1;padding:9px;background:#171717;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#ddd;font-family:var(--font-b);font-size:12px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:4px"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.3A8.4 8.4 0 1 1 20 11.5Z"/><path d="M9 8.5c.4 2.4 2.1 4.1 4.5 4.5"/></svg>WhatsApp</button>
+    </div>
+    <button onclick="document.getElementById('loginModal').style.display='none'" style="width:100%;padding:9px;background:none;border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#777;font-family:var(--font-b);font-size:12px;font-weight:700;cursor:pointer;">Cancelar</button>
   </div>
 </div>
 
@@ -945,6 +977,7 @@ function loadVisitCount() {
 function loadProfile() { return ls('sg_profile', {}); }
 function applyProfile() {
   var p = loadProfile();
+  applyCatalogColors(p);
   if (p.accent) applyAccent(p.accent);
   applyTheme(p.theme || 'dark');
   applyStripeFromProfile(p);
@@ -962,6 +995,26 @@ function applyProfile() {
   }
   if (p.footer) document.getElementById('footerNote').textContent = p.footer;
   renderSocials(p);
+}
+function applyCatalogColors(p) {
+  var catalog=document.querySelector('.catalog');
+  if (!catalog) return;
+  var colors={
+    '--catalog-bg':p.catalogBg||'#e5e5e5',
+    '--category-bg':p.categoryBg||'#ffffff',
+    '--category-active-bg':p.categoryActive||'#111111',
+    '--product-btn-bg':p.productButton||'#111111'
+  };
+  Object.keys(colors).forEach(function(k){catalog.style.setProperty(k,colors[k]);});
+  catalog.style.setProperty('--category-text',contrastColor(colors['--category-bg']));
+  catalog.style.setProperty('--category-active-text',contrastColor(colors['--category-active-bg']));
+  catalog.style.setProperty('--product-btn-text',contrastColor(colors['--product-btn-bg']));
+}
+function contrastColor(hex) {
+  var c=String(hex||'#111111').replace('#','');
+  if (c.length!==6) return '#fff';
+  var r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);
+  return (r*299+g*587+b*114)/1000>=150?'#111':'#fff';
 }
 function applyAccent(color) {
   document.documentElement.style.setProperty('--accent', color);
@@ -1255,6 +1308,12 @@ function savePerfil() {
   p.mercadolivre = document.getElementById('p-mercadolivre').value.trim();
   p.tiktok = document.getElementById('p-tiktok').value.trim();
   p.whatsapp = document.getElementById('p-whatsapp').value.trim();
+  p.adminEmail = document.getElementById('p-admin-email').value.trim().toLowerCase();
+  p.adminWhatsapp = document.getElementById('p-admin-whatsapp').value.replace(/\D/g,'');
+  p.catalogBg = document.getElementById('p-catalog-bg').value;
+  p.categoryBg = document.getElementById('p-category-bg').value;
+  p.categoryActive = document.getElementById('p-category-active').value;
+  p.productButton = document.getElementById('p-product-button').value;
   p.accent = _selectedAccent;
   p.theme = document.getElementById('p-mode').value || 'dark';
   p.stripeStyle = _stripeStyle;
@@ -1355,12 +1414,12 @@ function exportarDados() {
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
   modal.innerHTML =
     '<div style="background:#111;border:1px solid rgba(58,143,240,.4);border-radius:14px;width:100%;max-width:480px;padding:20px">'+
-    '<p style="font-family:\'Barlow Condensed\',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:1px">💾 Seu backup</p>'+
+    '<p style="font-family:var(--font-c);font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:1px">💾 Seu backup</p>'+
     '<p style="font-size:12px;color:#888;margin-bottom:10px">Seleciona tudo e copia (Ctrl+A → Ctrl+C)</p>'+
     '<textarea id="jsonExportBox" style="width:100%;height:200px;background:#0a0a0a;border:1px solid #333;border-radius:8px;color:#3adf8a;font-size:11px;padding:10px;font-family:monospace;resize:none" readonly>'+json+'</textarea>'+
     '<div style="display:flex;gap:8px;margin-top:10px">'+
-    '<button onclick="document.getElementById(\'jsonExportBox\').select();document.execCommand(\'copy\');showToast(\'Copiado!\',\'success\')" style="flex:1;padding:10px;background:#3a8ff0;border:none;border-radius:8px;color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-size:13px;font-weight:600;cursor:pointer">Copiar tudo</button>'+
-    '<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="padding:10px 16px;background:#222;border:1px solid #333;border-radius:8px;color:#888;font-family:\'Barlow Condensed\',sans-serif;font-size:13px;cursor:pointer">Fechar</button>'+
+    '<button onclick="document.getElementById(\'jsonExportBox\').select();document.execCommand(\'copy\');showToast(\'Copiado!\',\'success\')" style="flex:1;padding:10px;background:#3a8ff0;border:none;border-radius:8px;color:#fff;font-family:var(--font-c);font-size:13px;font-weight:600;cursor:pointer">Copiar tudo</button>'+
+    '<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="padding:10px 16px;background:#222;border:1px solid #333;border-radius:8px;color:#888;font-family:var(--font-c);font-size:13px;cursor:pointer">Fechar</button>'+
     '</div></div>';
   document.body.appendChild(modal);
   setTimeout(function(){ var box=document.getElementById('jsonExportBox'); if(box){box.focus();box.select();} }, 100);
@@ -1581,7 +1640,7 @@ var mainAvatar = document.getElementById('mainAvatar');
 function startHold(e) {
   e.preventDefault();
   _holdIndicator = document.createElement('div');
-  _holdIndicator.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(58,143,240,.15);border:1px solid rgba(58,143,240,.4);color:#3a8ff0;font-family:\'Barlow Condensed\',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;padding:8px 20px;border-radius:100px;z-index:9999;pointer-events:none;transition:opacity .2s';
+  _holdIndicator.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(58,143,240,.15);border:1px solid rgba(58,143,240,.4);color:#3a8ff0;font-family:var(--font-c);font-size:13px;font-weight:700;letter-spacing:.3px;padding:8px 20px;border-radius:100px;z-index:9999;pointer-events:none;transition:opacity .2s';
   _holdIndicator.textContent = 'Segure...';
   document.body.appendChild(_holdIndicator);
   _holdTimer = setTimeout(function() {
@@ -1606,7 +1665,30 @@ document.getElementById('manutAdminBtn').addEventListener('click', showLoginForA
 function showLoginForAdmin() { showLoginModal(); }
 function showLoginModal() {
   document.getElementById('loginModal').style.display='flex';
+  updateAdminRecoveryLinks();
   setTimeout(function(){document.getElementById('loginInput').focus();},100);
+}
+function updateAdminRecoveryLinks() {
+  var p=loadProfile(), box=document.getElementById('loginRecovery');
+  var hasEmail=!!(p.adminEmail&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.adminEmail));
+  var hasWhatsapp=!!(p.adminWhatsapp&&p.adminWhatsapp.replace(/\D/g,'').length>=10);
+  box.style.display=(hasEmail||hasWhatsapp)?'flex':'none';
+  box.querySelector('button[onclick*="email"]').style.display=hasEmail?'block':'none';
+  box.querySelector('button[onclick*="whatsapp"]').style.display=hasWhatsapp?'block':'none';
+}
+function requestAdminRecovery(channel) {
+  var p=loadProfile();
+  var message='Olá! Esqueci a senha do painel da Sam Garage.tsi e preciso de ajuda para recuperar o acesso. Não estou enviando minha senha por esta mensagem.';
+  if (channel==='email'&&p.adminEmail) {
+    window.location.href='mailto:'+encodeURIComponent(p.adminEmail)+'?subject='+encodeURIComponent('Recuperação do acesso admin — Sam Garage.tsi')+'&body='+encodeURIComponent(message);
+    return;
+  }
+  var phone=(p.adminWhatsapp||'').replace(/\D/g,'');
+  if (channel==='whatsapp'&&phone.length>=10) {
+    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');
+    return;
+  }
+  showToast('Configure e publique um contato de recuperação no perfil admin.','error');
 }
 function loginSubmit() {
   var pwd=document.getElementById('loginInput').value;
@@ -1659,6 +1741,12 @@ function renderVisualTab() {
   document.getElementById('p-mercadolivre').value=p.mercadolivre||'';
   document.getElementById('p-tiktok').value=p.tiktok||'';
   document.getElementById('p-whatsapp').value=p.whatsapp||'';
+  document.getElementById('p-admin-email').value=p.adminEmail||'';
+  document.getElementById('p-admin-whatsapp').value=p.adminWhatsapp||'';
+  document.getElementById('p-catalog-bg').value=p.catalogBg||'#e5e5e5';
+  document.getElementById('p-category-bg').value=p.categoryBg||'#ffffff';
+  document.getElementById('p-category-active').value=p.categoryActive||'#111111';
+  document.getElementById('p-product-button').value=p.productButton||'#111111';
   document.getElementById('p-footer').value=p.footer||'';
   document.getElementById('p-mode').value=p.theme||'dark';
   renderThemeGrid();
