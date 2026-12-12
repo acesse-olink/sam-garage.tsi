@@ -1709,15 +1709,15 @@ document.addEventListener('keydown', function(e) {
   if (document.getElementById('loginModal').style.display==='flex'&&e.key==='Enter') loginSubmit();
   if (e.key==='Escape') { document.getElementById('loginModal').style.display='none'; document.getElementById('adminOverlay').classList.remove('open'); }
 });
-function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; {
-  function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; { var overlay=document.getElementById('adminOverlay'); if(!overlay) { showToast('Painel admin indisponível. Recarregue a página.','error'); return; } overlay.style.display='block'; overlay.classList.add('open'); try { renderAdminStats(); renderAdminProducts(); renderCatSelect(); renderColorOptions(); initToggles(); } catch(err) { console.error('Erro ao abrir o painel admin:',err); showToast('O painel abriu parcialmente. Recarregue a página.','error'); } }
+function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); {
+  function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); { var overlay=document.getElementById('adminOverlay'); if(!overlay) { showToast('Painel admin indisponível. Recarregue a página.','error'); return; } overlay.style.display='block'; overlay.classList.add('open'); try { renderAdminStats(); renderAdminProducts(); renderCatSelect(); renderColorOptions(); initToggles(); } catch(err) { console.error('Erro ao abrir o painel admin:',err); showToast('O painel abriu parcialmente. Recarregue a página.','error'); } }
   renderAdminStats();
   renderAdminProducts();
   renderCatSelect();
   renderColorOptions();
   initToggles();
 }
-function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+function _showAdmin() { document.getElementById('adminOverlay').style.display='block'; document.getElementById('adminOverlay').classList.add('open'); { document.getElementById('adminOverlay').classList.remove('open'); }
 
 // ===================== TABS =====================
 var _tabs=['produtos','addprod','cats','visual','extras'];
