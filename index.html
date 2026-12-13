@@ -820,20 +820,6 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
           </div>
         </div>
 
-        <!-- Exportar / Importar -->
-        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:4px">
-          <div style="background:var(--surface2);padding:10px 14px;font-family:var(--font-c);font-size:13px;font-weight:600;color:var(--text);letter-spacing:.5px">💾 Exportar / Importar</div>
-          <div style="padding:12px 14px">
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.5">Exporte todos os dados (produtos, categorias, fotos e configurações) para backup ou para publicar a versão nova no site.</p>
-            <p style="font-size:11.5px;color:var(--accent);margin-bottom:10px;line-height:1.5">Importante: alterações feitas pelo celular ficam salvas só nesse aparelho até o JSON ser publicado no GitHub Pages.</p>
-            <div class="data-actions">
-              <button class="btn btn-ghost btn-full" onclick="exportarDados()">⬇ Exportar JSON</button>
-              <button class="btn btn-ghost btn-full" onclick="document.getElementById('import-file').click()">⬆ Importar JSON</button>
-            </div>
-            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importarDados(event)">
-          </div>
-        </div>
-
       </div>
     </div>
   </div>
@@ -1379,74 +1365,6 @@ function alterarSenha() {
   document.getElementById('pw-nova').value='';
   document.getElementById('pw-confirm').value='';
   showToast('Senha alterada!','success');
-}
-
-// ===================== EXPORT / IMPORT =====================
-function exportarDados() {
-  var backup = {
-    version: '2026-data',
-    ts: Date.now(),
-    data: loadData(),
-    profile: loadProfile(),
-    banner: ls('sg_banner',{}),
-    video: ls('sg_video',{}),
-    rifa: ls('sg_rifa',{}),
-    customLinks: ls('sg_custom_links',[]),
-    manutencao: ls('sg_manutencao',{})
-  };
-  var json = JSON.stringify(backup, null, 2);
-
-  // Tenta download normal
-  try {
-    var blob = new Blob([json], {type:'application/json'});
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'samgarage-backup-'+new Date().toISOString().slice(0,10)+'.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-    showToast('Backup exportado!','success');
-  } catch(e) {}
-
-  // Mostra o JSON numa caixa pra copiar manualmente (fallback)
-  var modal = document.createElement('div');
-  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
-  modal.innerHTML =
-    '<div style="background:#111;border:1px solid rgba(58,143,240,.4);border-radius:14px;width:100%;max-width:480px;padding:20px">'+
-    '<p style="font-family:var(--font-c);font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:1px">💾 Seu backup</p>'+
-    '<p style="font-size:12px;color:#888;margin-bottom:10px">Seleciona tudo e copia (Ctrl+A → Ctrl+C)</p>'+
-    '<textarea id="jsonExportBox" style="width:100%;height:200px;background:#0a0a0a;border:1px solid #333;border-radius:8px;color:#3adf8a;font-size:11px;padding:10px;font-family:monospace;resize:none" readonly>'+json+'</textarea>'+
-    '<div style="display:flex;gap:8px;margin-top:10px">'+
-    '<button onclick="document.getElementById(\'jsonExportBox\').select();document.execCommand(\'copy\');showToast(\'Copiado!\',\'success\')" style="flex:1;padding:10px;background:#3a8ff0;border:none;border-radius:8px;color:#fff;font-family:var(--font-c);font-size:13px;font-weight:600;cursor:pointer">Copiar tudo</button>'+
-    '<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="padding:10px 16px;background:#222;border:1px solid #333;border-radius:8px;color:#888;font-family:var(--font-c);font-size:13px;cursor:pointer">Fechar</button>'+
-    '</div></div>';
-  document.body.appendChild(modal);
-  setTimeout(function(){ var box=document.getElementById('jsonExportBox'); if(box){box.focus();box.select();} }, 100);
-}
-function importarDados(e) {
-  var file = e.target.files[0]; if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      var b = JSON.parse(ev.target.result);
-      if (!b.data||!b.data.cats||!b.data.prods) throw new Error();
-      if (!confirm('Isso vai sobrescrever todos os dados atuais. Continuar?')) return;
-      saveData(b.data.cats, b.data.prods);
-      if (b.profile) lss('sg_profile', b.profile);
-      if (b.banner) lss('sg_banner', b.banner);
-      if (b.video) lss('sg_video', b.video);
-      if (b.rifa) lss('sg_rifa', b.rifa);
-      if (b.customLinks) lss('sg_custom_links', b.customLinks);
-      if (b.manutencao) lss('sg_manutencao', b.manutencao);
-      _dataCache = null;
-      applyProfile();
-      renderPage();
-      showToast('Dados importados!','success');
-    } catch(err) { showToast('Arquivo inválido','error'); }
-  };
-  reader.readAsText(file);
-  e.target.value='';
 }
 
 // ===================== PRODUCTS ADMIN =====================
