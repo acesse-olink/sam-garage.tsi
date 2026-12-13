@@ -682,12 +682,15 @@ body.delivery-intro .catalog{display:none!important}
 .delivery-package.delivery-art-button{position:absolute!important;inset:0 0 58px!important;width:100%!important;height:calc(100% - 58px)!important;max-width:900px!important;margin:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;animation:none!important;overflow:visible!important;display:block!important;cursor:wait}
 .delivery-package.delivery-art-button:not(:disabled){cursor:pointer}
 .delivery-hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 22px 30px rgba(0,0,0,.35));transform-origin:58% 70%;transition:filter .35s}
-.delivery-package.delivery-art-button.is-settled .delivery-hero-art{filter:drop-shadow(0 20px 34px rgba(255,199,52,.22))}
-.delivery-package.delivery-art-button:not(:disabled):hover .delivery-hero-art{filter:drop-shadow(0 22px 36px rgba(255,204,48,.38)) brightness(1.035)}
+.delivery-package.delivery-art-button.is-settled .delivery-hero-art{filter:drop-shadow(0 20px 34px rgba(80,190,255,.3))}
+.delivery-package.delivery-art-button:not(:disabled):hover .delivery-hero-art{filter:drop-shadow(0 22px 36px rgba(80,190,255,.5)) brightness(1.035)}
 .delivery-art-button .package-ready-label{bottom:2px;z-index:2}
 .delivery-art-button.is-delivered .package-ready-label{opacity:0}
 .delivery-art-button .package-spark{z-index:2;top:8%;right:14%;opacity:0}
 .delivery-art-button.is-settled .package-spark{opacity:1}
+.delivery-cart-art{overflow:visible}
+.delivery-cart-art .cart-cargo{transform-box:view-box;transform-origin:50% 100%}
+.delivery-cart-art .cart-wheels g{transform-box:view-box;transform-origin:center}
 .delivery-scene-illustrated .box-landing-glow{bottom:58px;width:min(68%,520px);height:30px;opacity:.6;filter:blur(12px)}
 .delivery-scene-illustrated .trunk-catalog-button{top:auto!important;right:auto!important;left:50%!important;bottom:0!important;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:520px){.delivery-scene.delivery-scene-illustrated{height:clamp(280px,78vw,390px)!important}.delivery-package.delivery-art-button{inset:0 0 54px!important;height:calc(100% - 54px)!important}.delivery-scene-illustrated .box-landing-glow{bottom:52px}}
@@ -751,9 +754,54 @@ body.delivery-intro .catalog{display:none!important}
   </div>
   <div class="delivery-scene delivery-scene-illustrated" id="deliveryScene">
     <div class="box-landing-glow" aria-hidden="true"></div>
-    <button class="delivery-package delivery-art-button" id="deliveryPackage" type="button" disabled aria-label="O entregador está chegando" onclick="beginGarageDelivery()">
-      <img class="delivery-hero-art" src="assets/delivery-handoff.svg?v=f48a1f3" alt="" fetchpriority="high">
-      <span class="package-ready-label">TOQUE PARA RECEBER</span>
+    <button class="delivery-package delivery-art-button" id="deliveryPackage" type="button" disabled aria-label="Carrinho de compras chegando" onclick="beginGarageDelivery()">
+      <svg class="delivery-hero-art delivery-cart-art" viewBox="0 0 760 430" role="img" aria-label="Carrinho de compras com caixas chegando">
+  <defs>
+    <linearGradient id="cartSteel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4fbff"/><stop offset=".3" stop-color="#9eb3c2"/><stop offset=".55" stop-color="#f6fbff"/><stop offset="1" stop-color="#728999"/></linearGradient>
+    <linearGradient id="cartBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#63c8ff"/><stop offset="1" stop-color="#0875d7"/></linearGradient>
+    <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d99b5e"/><stop offset="1" stop-color="#a86632"/></linearGradient>
+    <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2c98e"/><stop offset="1" stop-color="#dca76b"/></linearGradient>
+    <filter id="cartGlow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <ellipse cx="386" cy="375" rx="270" ry="22" fill="#52bfff" opacity=".24" filter="url(#cartGlow)"/>
+  <ellipse cx="385" cy="374" rx="236" ry="13" fill="#020811" opacity=".78"/>
+  <g class="cart-cargo">
+    <path d="M260 104h108v111H260z" fill="url(#boxFront)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="m260 104 35-30h108l-35 30z" fill="url(#boxTop)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="M368 104 403 74v111l-35 30z" fill="#92582f" stroke="#e3b27d" stroke-width="4"/>
+    <path d="M307 75h18v29h-18z" fill="#ffce52"/>
+    <path d="M383 130h91v83h-91z" fill="url(#boxFront)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="m383 130 27-23h91l-27 23z" fill="url(#boxTop)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="m474 130 27-23v83l-27 23z" fill="#92582f" stroke="#e3b27d" stroke-width="4"/>
+    <path d="M420 108h16v22h-16z" fill="#ffce52"/>
+    <path d="M308 166h68v62h-68z" fill="url(#boxFront)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="m308 166 20-18h68l-20 18z" fill="url(#boxTop)" stroke="#f7d4aa" stroke-width="4"/>
+    <path d="m376 166 20-18v62l-20 18z" fill="#92582f" stroke="#e3b27d" stroke-width="4"/>
+    <path d="M335 150h13v16h-13z" fill="#ffce52"/>
+  </g>
+  <g class="cart-frame" fill="none" stroke="url(#cartSteel)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 91h-38q-14 0-11 15l45 175q4 15 19 15h322q15 0 20-14l39-120" stroke-width="13"/>
+    <path d="M554 162 610 89q8-11 23-11h16" stroke-width="13"/>
+    <path d="M611 92V45q0-13 13-13h31q13 0 13 13v39" stroke-width="10"/>
+    <path d="M590 89V40q0-13 13-13h30" stroke-width="10"/>
+    <path d="M193 293h323l-25 39H234q-14 0-18-13z" stroke-width="12"/>
+    <path d="M201 313 181 346m336-39 20 36" stroke-width="10"/>
+  </g>
+  <g class="cart-basket" fill="none" stroke="url(#cartSteel)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M181 119h402l-40 143q-3 12-17 12H221q-14 0-18-13z" fill="rgba(111,196,245,.08)" stroke-width="9"/>
+    <path d="M198 154h375M207 188h356M216 222h346M225 255h328" stroke-width="5" opacity=".9"/>
+    <path d="m230 124 27 147m42-147 17 147m42-147 7 147m44-147-2 147m48-147-12 147m57-147-22 147" stroke-width="4" opacity=".88"/>
+    <path d="M202 126h-27" stroke-width="8"/>
+  </g>
+  <g class="cart-wheels">
+    <g transform="translate(250 351)"><circle r="25" fill="#101b27" stroke="#899eae" stroke-width="7"/><circle r="9" fill="#72caff"/><circle r="3.5" fill="#e8f8ff"/></g>
+    <g transform="translate(535 351)"><circle r="25" fill="#101b27" stroke="#899eae" stroke-width="7"/><circle r="9" fill="#72caff"/><circle r="3.5" fill="#e8f8ff"/></g>
+  </g>
+  <path d="M102 126h29m-38 20h35" stroke="#61c9ff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <path d="m618 133 7-13 7 13 13 7-13 7-7 13-7-13-13-7z" fill="#fff1a4" filter="url(#cartGlow)"/>
+  <path d="m618 133 7-13 7 13 13 7-13 7-7 13-7-13-13-7z" fill="#fff1a4"/>
+</svg>
+      <span class="package-ready-label">TOQUE NO CARRINHO PARA RECEBER</span>
       <span class="package-spark" aria-hidden="true">✦</span>
     </button>
     <button class="trunk-catalog-button" id="trunkCatalogButton" type="button" onclick="openCatalogFromTrunk()" hidden><span class="meli-mark">ML</span> EXPLORAR CATÁLOGO</button>
@@ -2462,7 +2510,7 @@ initPage();
 (()=>{const layer=document.querySelector('.catalog-effects');if(!layer||!Element.prototype.animate)return;const orbs=layer.querySelectorAll('.catalog-orb');orbs.forEach((orb,i)=>orb.animate(i===0?[{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42},{transform:'translate3d(22%,18%,0) scale(1.12)',opacity:.82},{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42}]:[{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4},{transform:'translate3d(-22%,-16%,0) scale(.9)',opacity:.76},{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4}],{duration:9200+i*2100,iterations:Infinity,easing:'ease-in-out',delay:-i*1700}));const beam=layer.querySelector('.catalog-light-beam');if(beam)beam.animate([{transform:'translate3d(-120vw,0,0) skewX(-20deg)',opacity:0},{transform:'translate3d(-30vw,0,0) skewX(-20deg)',opacity:.82,offset:.42},{transform:'translate3d(120vw,0,0) skewX(-20deg)',opacity:0}],{duration:7200,iterations:Infinity,easing:'ease-in-out',delay:-1300})})();
 </script>
 <script id="delivery-experience-script">
-(()=>{const hero=document.getElementById('deliveryExperience'),delivery=document.getElementById('deliveryScene'),blur=document.getElementById('sceneBlur'),pkg=document.getElementById('deliveryPackage'),cta=document.getElementById('trunkCatalogButton'),catalog=document.querySelector('.catalog');if(!hero||!delivery||!blur||!pkg||!cta||!catalog)return;let busy=false;pkg.disabled=true;const art=hero.querySelector('.delivery-hero-art');if(art){const arrival=art.animate([{opacity:0,filter:'blur(12px)',transform:'translate3d(150px,10px,0) scale(.8)'},{opacity:1,filter:'blur(0)',transform:'translate3d(-8px,-4px,0) scale(1.035)',offset:.78},{opacity:1,filter:'blur(0)',transform:'translate3d(0,0,0) scale(1)'}],{duration:2100,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});arrival.onfinish=()=>{pkg.disabled=false;pkg.classList.add('is-settled');pkg.setAttribute('aria-label','Toque para receber a encomenda');document.getElementById('deliveryHint').textContent='Toque para receber sua encomenda'};}window.beginGarageDelivery=()=>{if(busy||pkg.disabled||pkg.classList.contains('is-delivered'))return;busy=true;pkg.disabled=true;pkg.classList.add('is-delivered');pkg.setAttribute('aria-label','Encomenda recebida');document.getElementById('deliveryHint').textContent='Entrega recebida · explore o catálogo';blur.hidden=false;blur.animate([{opacity:0,backdropFilter:'blur(0px)'},{opacity:1,backdropFilter:'blur(10px)'}],{duration:340,easing:'ease-out',fill:'forwards'}).onfinish=()=>{if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.045) translateY(-5px)'},{transform:'scale(1.02) translateY(0)'}],{duration:680,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});cta.hidden=false;cta.animate([{opacity:0,filter:'blur(8px)',transform:'translate(-50%,24px) scale(.86)'},{opacity:1,filter:'blur(0)',transform:'translate(-50%,-5px) scale(1.04)',offset:.76},{opacity:1,filter:'blur(0)',transform:'translate(-50%,0) scale(1)'}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});blur.animate([{opacity:1,backdropFilter:'blur(10px)'},{opacity:0,backdropFilter:'blur(0px)'}],{duration:620,easing:'ease-out',fill:'forwards'}).onfinish=()=>{blur.hidden=true;busy=false}}};window.openCatalogFromTrunk=()=>{if(!pkg.classList.contains('is-delivered'))return;cta.disabled=true;hero.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',transform:'scale(.98)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{document.body.classList.remove('delivery-intro');setTimeout(()=>{catalog.animate([{opacity:0,filter:'blur(12px)',transform:'translateY(24px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'});document.getElementById('productsSection').scrollIntoView({behavior:'smooth',block:'start'});hero.hidden=true},100)}};const src=document.getElementById('ctaButtonText');if(src){const sync=()=>{cta.querySelector('.meli-mark').textContent='ML';const label=src.textContent.trim();cta.lastChild.textContent=' '+label.toUpperCase()};sync();new MutationObserver(sync).observe(src,{characterData:true,childList:true,subtree:true})}})();
+(()=>{const hero=document.getElementById('deliveryExperience'),delivery=document.getElementById('deliveryScene'),blur=document.getElementById('sceneBlur'),pkg=document.getElementById('deliveryPackage'),cta=document.getElementById('trunkCatalogButton'),catalog=document.querySelector('.catalog');if(!hero||!delivery||!blur||!pkg||!cta||!catalog)return;let busy=false;pkg.disabled=true;const art=hero.querySelector('.delivery-cart-art'),wheels=art&&art.querySelectorAll('.cart-wheels g'),cargo=art&&art.querySelector('.cart-cargo');if(art){const arrival=art.animate([{opacity:0,filter:'blur(12px)',transform:'translate3d(120vw,12px,0) rotate(5deg) scale(.8)'},{opacity:1,filter:'blur(0)',transform:'translate3d(-12px,-5px,0) rotate(-1deg) scale(1.035)',offset:.78},{opacity:1,filter:'blur(0)',transform:'translate3d(0,0,0) rotate(0deg) scale(1)'}],{duration:2100,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});if(wheels)wheels.forEach((wheel,i)=>wheel.animate([{transform:'rotate(0deg)'},{transform:'rotate(720deg)'}],{duration:1850,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards',delay:i*45}));if(cargo)cargo.animate([{transform:'translateY(-12px) rotate(-1deg)'},{transform:'translateY(0) rotate(0deg)'},{transform:'translateY(-4px) rotate(.6deg)'},{transform:'translateY(0) rotate(0deg)'}],{duration:670,delay:1380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});arrival.onfinish=()=>{pkg.disabled=false;pkg.classList.add('is-settled');pkg.setAttribute('aria-label','Toque no carrinho para receber');document.getElementById('deliveryHint').textContent='Toque no carrinho para receber'};}window.beginGarageDelivery=()=>{if(busy||pkg.disabled||pkg.classList.contains('is-delivered'))return;busy=true;pkg.disabled=true;pkg.classList.add('is-delivered');pkg.setAttribute('aria-label','Pedido recebido');document.getElementById('deliveryHint').textContent='Pedido recebido · explore o catálogo';blur.hidden=false;blur.animate([{opacity:0,backdropFilter:'blur(0px)'},{opacity:1,backdropFilter:'blur(10px)'}],{duration:340,easing:'ease-out',fill:'forwards'}).onfinish=()=>{if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.055) translateY(-7px)'},{transform:'scale(1.02) translateY(0)'}],{duration:680,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});if(cargo)cargo.animate([{transform:'translateY(0)'},{transform:'translateY(-9px) rotate(-1deg)'},{transform:'translateY(0)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});cta.hidden=false;cta.animate([{opacity:0,filter:'blur(8px)',transform:'translate(-50%,24px) scale(.86)'},{opacity:1,filter:'blur(0)',transform:'translate(-50%,-5px) scale(1.04)',offset:.76},{opacity:1,filter:'blur(0)',transform:'translate(-50%,0) scale(1)'}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});blur.animate([{opacity:1,backdropFilter:'blur(10px)'},{opacity:0,backdropFilter:'blur(0px)'}],{duration:620,easing:'ease-out',fill:'forwards'}).onfinish=()=>{blur.hidden=true;busy=false}}};window.openCatalogFromTrunk=()=>{if(!pkg.classList.contains('is-delivered'))return;cta.disabled=true;hero.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',transform:'scale(.98)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{document.body.classList.remove('delivery-intro');setTimeout(()=>{catalog.animate([{opacity:0,filter:'blur(12px)',transform:'translateY(24px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'});document.getElementById('productsSection').scrollIntoView({behavior:'smooth',block:'start'});hero.hidden=true},100)}};const src=document.getElementById('ctaButtonText');if(src){const sync=()=>{cta.querySelector('.meli-mark').textContent='ML';const label=src.textContent.trim();cta.lastChild.textContent=' '+label.toUpperCase()};sync();new MutationObserver(sync).observe(src,{characterData:true,childList:true,subtree:true})}})();
 </script>
 </body>
 </html>
