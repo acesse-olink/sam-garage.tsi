@@ -384,7 +384,81 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .footer{max-width:520px;margin-inline:auto}
 @media(max-width:760px){.page{padding-inline:16px}.catalog{padding:30px 16px 38px}#productsContainer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod-card{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:9px}.prod-img,.prod-img-placeholder{grid-row:auto;height:auto;aspect-ratio:1.35/1}.prod-name{font-size:14px}.prod-cat{display:none}.prod-card .link-desc{display:none}.banner-destaque{min-height:122px;border-radius:22px}.banner-icon{width:98px;height:98px;border-radius:16px}.banner-title{font-size:17px}}
 @media(max-width:390px){#productsContainer{grid-template-columns:1fr}.prod-card{grid-template-columns:112px 1fr;grid-template-rows:1fr auto}.prod-img,.prod-img-placeholder{grid-row:1 / span 2;height:112px;aspect-ratio:auto}.prod-cat{display:block}.prod-name{font-size:15px}}
-/* PERFIL — HERO ATUALIZADO */ .page{padding-top:clamp(14px,2.5vw,28px)} .profile{max-width:680px;margin:0 auto 18px;padding:54px 28px 26px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.11);border-radius:28px;background:linear-gradient(145deg,rgba(24,29,36,.96),rgba(10,13,18,.98) 72%);box-shadow:0 24px 64px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(16px)} .profile::before{content:'';position:absolute;inset:-35% -15% auto;height:270px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,var(--accent-glow),transparent 66%);opacity:.9} .profile::after{content:'GARAGE • CULTURA AUTOMOTIVA';position:absolute;top:22px;left:50%;transform:translateX(-50%);color:rgba(215,224,235,.55);font:800 9px/1 var(--font-b);letter-spacing:2.4px;white-space:nowrap} .profile-banner-wrap{width:min(100%,1000px);margin:0 auto -48px;border-radius:26px;box-shadow:0 20px 55px rgba(0,0,0,.38)} .profile-banner-wrap::after{inset:auto 8% 16px;height:2px;border-radius:2px} .page.has-racer-banner .profile{padding-top:84px} .avatar-wrap{margin-bottom:18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.38))} .avatar{width:122px;height:122px;border-width:3px;box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 38px var(--accent-glow)} .avatar-ring{inset:-10px;border-width:2px} .profile-name{font-size:clamp(32px,5vw,42px);font-weight:700;letter-spacing:-1.8px;margin-bottom:9px} .profile-handle{display:table;margin:0 auto 13px;padding:7px 12px;border:1px solid var(--accent-glow);border-radius:999px;background:var(--accent-dim);font-size:11px;font-weight:800;letter-spacing:2px} .profile-bio{max-width:420px;font-size:14px;line-height:1.65;margin-bottom:17px} .visit-badge{padding:6px 12px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.045);backdrop-filter:blur(8px)} .socials{gap:10px;margin-top:2px} .social-btn{width:46px;height:46px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#eaf1f8;box-shadow:0 5px 16px rgba(0,0,0,.18)} .social-btn:hover{border-color:var(--accent);background:var(--accent);color:#fff;transform:translateY(-3px)} .top-cta{border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 50px rgba(0,0,0,.3)} @media(max-width:600px){.page{padding-top:12px}.profile{padding:48px 18px 22px;border-radius:24px;margin-bottom:14px}.profile::after{top:19px;font-size:8px;letter-spacing:1.8px}.page.has-racer-banner .profile{padding-top:72px}.avatar{width:108px;height:108px}.profile-bio{font-size:13px}.profile-banner-wrap{border-radius:22px;margin-bottom:-42px}.top-cta{padding:20px 18px;border-radius:24px}}</style>
+/* PERFIL — HERO ATUALIZADO */
+.page{padding-top:clamp(14px,2.5vw,28px)}
+.profile{
+  max-width:680px;
+  margin:0 auto 18px;
+  padding:54px 28px 26px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(24,29,36,.96),rgba(10,13,18,.98) 72%);
+  box-shadow:0 24px 64px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);
+}
+.profile::before{
+  content:'';
+  position:absolute;
+  inset:-35% -15% auto;
+  height:270px;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,var(--accent-glow),transparent 66%);
+  opacity:.9;
+}
+.profile::after{
+  content:'GARAGE  •  CULTURA AUTOMOTIVA';
+  position:absolute;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  color:rgba(215,224,235,.55);
+  font:800 9px/1 var(--font-b);
+  letter-spacing:2.4px;
+  white-space:nowrap;
+}
+.profile-banner-wrap{
+  width:min(100%,1000px);
+  margin:0 auto -48px;
+  border-radius:26px;
+  box-shadow:0 20px 55px rgba(0,0,0,.38);
+}
+.profile-banner-wrap::after{inset:auto 8% 16px;height:2px;border-radius:2px}
+.page.has-racer-banner .profile{padding-top:84px}
+.avatar-wrap{margin-bottom:18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.38))}
+.avatar{width:122px;height:122px;border-width:3px;box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 38px var(--accent-glow)}
+.avatar-ring{inset:-10px;border-width:2px}
+.profile-name{font-size:clamp(32px,5vw,42px);font-weight:700;letter-spacing:-1.8px;margin-bottom:9px}
+.profile-handle{
+  display:table;
+  margin:0 auto 13px;
+  padding:7px 12px;
+  border:1px solid var(--accent-glow);
+  border-radius:999px;
+  background:var(--accent-dim);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.profile-bio{max-width:420px;font-size:14px;line-height:1.65;margin-bottom:17px}
+.visit-badge{padding:6px 12px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
+.socials{gap:10px;margin-top:2px}
+.social-btn{width:46px;height:46px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#eaf1f8;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.social-btn:hover{border-color:var(--accent);background:var(--accent);color:#fff;transform:translateY(-3px)}
+.top-cta{border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+@media(max-width:600px){
+  .page{padding-top:12px}
+  .profile{padding:48px 18px 22px;border-radius:24px;margin-bottom:14px}
+  .profile::after{top:19px;font-size:8px;letter-spacing:1.8px}
+  .page.has-racer-banner .profile{padding-top:72px}
+  .avatar{width:108px;height:108px}
+  .profile-bio{font-size:13px}
+  .profile-banner-wrap{border-radius:22px;margin-bottom:-42px}
+  .top-cta{padding:20px 18px;border-radius:24px}
+}
+</style>
 </head>
 <body>
 <div class="stripe"></div>
@@ -692,8 +766,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
           </div>
           <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px">
             <p class="form-label" style="margin-bottom:8px">Acesso admin e recuperação</p>
-            <p style="font-size:11px;color:var(--text-dim);line-height:1.5;margin-bottom:10px">Esses contatos serão incluídos no JSON público do site. O pedido de recuperação abre uma mensagem para você; a troca automática de senha precisa de autenticação em servidor.</p>
-            <div class="form-group"><label class="form-label">E-mail de recuperação</label><input class="form-input" id="p-admin-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
+            <p style="font-size:11px;color:var(--text-dim);line-height:1.5;margin-bottom:10px">O e-mail e a senha do admin ficam no Firebase Authentication. O WhatsApp abaixo serve para contato e suporte.</p>
             <div class="form-group"><label class="form-label">WhatsApp de recuperação (com DDI e DDD)</label><input class="form-input" id="p-admin-whatsapp" type="tel" inputmode="tel" placeholder="5511999999999"></div>
           </div>
         </div>
@@ -833,8 +906,9 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
     </div>
     <p style="font-family:var(--font-d);font-size:20px;font-weight:700;letter-spacing:1px;color:#fff;margin-bottom:4px;">ACESSO ADMIN</p>
     <p style="font-size:12px;color:#555;margin-bottom:18px;">Sam Garage.tsi</p>
-    <input id="loginInput" type="password" placeholder="Digite a senha" style="width:100%;padding:11px 14px;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:15px;outline:none;margin-bottom:8px;letter-spacing:2px;" onfocus="this.style.borderColor='#3a8ff0'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
-    <p id="loginError" style="display:none;font-size:12px;color:#e83a3a;margin-bottom:8px;">Senha incorreta.</p>
+    <input id="loginEmail" type="email" autocomplete="username" placeholder="E-mail do admin" style="width:100%;padding:11px 14px;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:14px;outline:none;margin-bottom:8px;" onfocus="this.style.borderColor='#3a8ff0'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+    <input id="loginInput" type="password" autocomplete="current-password" placeholder="Senha" style="width:100%;padding:11px 14px;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:15px;outline:none;margin-bottom:8px;letter-spacing:1px;" onfocus="this.style.borderColor='#3a8ff0'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+    <p id="loginError" style="display:none;font-size:12px;color:#e83a3a;margin-bottom:8px;">Confira o e-mail e a senha.</p>
     <button onclick="loginSubmit()" style="width:100%;padding:12px;background:#3a8ff0;border:none;border-radius:10px;color:#fff;font-family:var(--font-b);font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;margin-bottom:8px;">Entrar</button>
     <div id="loginRecovery" style="display:none;gap:8px;margin:4px 0 10px">
       <button onclick="requestAdminRecovery('email')" style="flex:1;padding:9px;background:#171717;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#ddd;font-family:var(--font-b);font-size:12px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:4px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-mail</button>
@@ -844,9 +918,13 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
   </div>
 </div>
 
+<script src="./firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="./firebase-sync.js"></script>
 <script>
 // ===================== CONSTANTS / STATE =====================
-const DEFAULT_PWD = '@Sam0707';
 const ACCENT_COLORS = ['#3a8ff0','#3adf8a','#e8c840','#e83a3a','#9b7aff','#f06a3a','#60d0ff','#ff6eb4'];
 const BANNER_COLORS = ['#3a8ff0','#3adf8a','#e8c840','#e83a3a','#9b7aff','#f06a3a','#60d0ff','#ff6eb4'];
 const LINK_ICONS = {
@@ -929,6 +1007,8 @@ function defaultData() {
   };
 }
 function loadData() {
+  var shared = window.SG_SYNC && window.SG_SYNC.getData();
+  if (shared) { _dataCache = shared; return shared; }
   if (_dataCache) return _dataCache;
   try {
     var cats = JSON.parse(localStorage.getItem('sg_cats')||'null');
@@ -944,9 +1024,10 @@ function saveData(cats, prods) {
     localStorage.setItem('sg_cats', JSON.stringify(cats));
     localStorage.setItem('sg_prods', JSON.stringify(prods));
   } catch(e) { showToast('Erro ao salvar','error'); }
+  if (window.SG_SYNC && window.SG_SYNC.configured) window.SG_SYNC.saveCatalog(cats, prods).catch(function(e){ showToast(e.message||'Erro ao sincronizar catálogo','error'); });
 }
-function ls(k, def) { try { var raw = localStorage.getItem(k); if (raw) return JSON.parse(raw) || def; var src = SG_STORAGE_DEFAULTS[k]; if (src && SG_PUBLISHED_DEFAULTS[src] !== undefined) return cloneDefault(SG_PUBLISHED_DEFAULTS[src]); return def; } catch(e) { return def; } }
-function lss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+function ls(k, def) { try { var shared = window.SG_SYNC && window.SG_SYNC.getSetting(k); if (shared !== undefined) return shared; var raw = localStorage.getItem(k); if (raw) { var local = JSON.parse(raw) || def; if (k === 'sg_profile' && local && typeof local === 'object') delete local.adminEmail; if (k === 'sg_password') return def; return local; } var src = SG_STORAGE_DEFAULTS[k]; if (src && SG_PUBLISHED_DEFAULTS[src] !== undefined) return cloneDefault(SG_PUBLISHED_DEFAULTS[src]); return def; } catch(e) { return def; } }
+function lss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} if (window.SG_SYNC && window.SG_SYNC.configured) window.SG_SYNC.saveSetting(k, v).catch(function(e){ showToast(e.message||'Erro ao sincronizar','error'); }); }
 
 // ===================== VISITS =====================
 function trackVisit() {
@@ -1294,7 +1375,7 @@ function savePerfil() {
   p.mercadolivre = document.getElementById('p-mercadolivre').value.trim();
   p.tiktok = document.getElementById('p-tiktok').value.trim();
   p.whatsapp = document.getElementById('p-whatsapp').value.trim();
-  p.adminEmail = document.getElementById('p-admin-email').value.trim().toLowerCase();
+  delete p.adminEmail;
   p.adminWhatsapp = document.getElementById('p-admin-whatsapp').value.replace(/\D/g,'');
   p.catalogBg = document.getElementById('p-catalog-bg').value;
   p.categoryBg = document.getElementById('p-category-bg').value;
@@ -1352,19 +1433,20 @@ function resizeAndSet(e, maxW, cb) {
 }
 
 // ===================== SENHA =====================
-function getSenha() { return ls('sg_password', DEFAULT_PWD); }
-function alterarSenha() {
+async function alterarSenha() {
   var atual = document.getElementById('pw-atual').value;
   var nova = document.getElementById('pw-nova').value;
   var conf = document.getElementById('pw-confirm').value;
-  if (atual !== getSenha()) { showToast('Senha atual incorreta','error'); return; }
-  if (nova.length < 4) { showToast('Nova senha muito curta','error'); return; }
+  if (nova.length < 6) { showToast('Use no mínimo 6 caracteres','error'); return; }
   if (nova !== conf) { showToast('Senhas não coincidem','error'); return; }
-  lss('sg_password', nova);
-  document.getElementById('pw-atual').value='';
-  document.getElementById('pw-nova').value='';
-  document.getElementById('pw-confirm').value='';
-  showToast('Senha alterada!','success');
+  try {
+    if (!window.SG_SYNC || !window.SG_SYNC.configured) throw new Error('Login online ainda não foi configurado.');
+    await window.SG_SYNC.changePassword(atual, nova);
+    document.getElementById('pw-atual').value='';
+    document.getElementById('pw-nova').value='';
+    document.getElementById('pw-confirm').value='';
+    showToast('Senha alterada!','success');
+  } catch(e) { showToast(e.message||'Não foi possível alterar a senha','error'); }
 }
 
 // ===================== PRODUCTS ADMIN =====================
@@ -1584,21 +1666,26 @@ function showLoginForAdmin() { showLoginModal(); }
 function showLoginModal() {
   document.getElementById('loginModal').style.display='flex';
   updateAdminRecoveryLinks();
-  setTimeout(function(){document.getElementById('loginInput').focus();},100);
+  setTimeout(function(){document.getElementById('loginEmail').focus();},100);
 }
 function updateAdminRecoveryLinks() {
   var p=loadProfile(), box=document.getElementById('loginRecovery');
-  var hasEmail=!!(p.adminEmail&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.adminEmail));
   var hasWhatsapp=!!(p.adminWhatsapp&&p.adminWhatsapp.replace(/\D/g,'').length>=10);
-  box.style.display=(hasEmail||hasWhatsapp)?'flex':'none';
-  box.querySelector('button[onclick*="email"]').style.display=hasEmail?'block':'none';
+  box.style.display='flex';
+  box.querySelector('button[onclick*="email"]').style.display='block';
   box.querySelector('button[onclick*="whatsapp"]').style.display=hasWhatsapp?'block':'none';
 }
-function requestAdminRecovery(channel) {
+async function requestAdminRecovery(channel) {
   var p=loadProfile();
   var message='Olá! Esqueci a senha do painel da Sam Garage.tsi e preciso de ajuda para recuperar o acesso. Não estou enviando minha senha por esta mensagem.';
-  if (channel==='email'&&p.adminEmail) {
-    window.location.href='mailto:'+encodeURIComponent(p.adminEmail)+'?subject='+encodeURIComponent('Recuperação do acesso admin — Sam Garage.tsi')+'&body='+encodeURIComponent(message);
+  if (channel==='email') {
+    var email=document.getElementById('loginEmail').value.trim();
+    if (!email) { showToast('Informe o e-mail do admin para receber o link.','error'); return; }
+    try {
+      if (!window.SG_SYNC || !window.SG_SYNC.configured) throw new Error('A recuperação por e-mail ainda está sendo configurada.');
+      await window.SG_SYNC.resetPassword(email);
+      showToast('Enviamos o link de recuperação para o seu e-mail.','success');
+    } catch(e) { showToast(e.message||'Não foi possível enviar o link.','error'); }
     return;
   }
   var phone=(p.adminWhatsapp||'').replace(/\D/g,'');
@@ -1606,19 +1693,28 @@ function requestAdminRecovery(channel) {
     window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');
     return;
   }
-  showToast('Configure e publique um contato de recuperação no perfil admin.','error');
+  showToast('Configure um WhatsApp de suporte na aparência do perfil.','error');
 }
-function loginSubmit() {
+async function loginSubmit() {
+  var email=document.getElementById('loginEmail').value.trim();
   var pwd=document.getElementById('loginInput').value;
-  if (pwd===getSenha()) {
+  var error=document.getElementById('loginError');
+  if (!window.SG_SYNC || !window.SG_SYNC.configured) {
+    error.textContent='O acesso online ainda não foi conectado.';
+    error.style.display='block';
+    return;
+  }
+  try {
+    await window.SG_SYNC.login(email,pwd);
     _adminUnlocked=true;
     document.getElementById('loginModal').style.display='none';
     document.getElementById('loginInput').value='';
-    document.getElementById('loginError').style.display='none';
+    error.style.display='none';
     renderManutencao();
     _showAdmin();
-  } else {
-    document.getElementById('loginError').style.display='block';
+  } catch(e) {
+    error.textContent=e.message||'Confira o e-mail e a senha.';
+    error.style.display='block';
     document.getElementById('loginInput').value='';
     document.getElementById('loginInput').focus();
   }
@@ -1647,7 +1743,6 @@ function renderVisualTab() {
   document.getElementById('p-mercadolivre').value=p.mercadolivre||'';
   document.getElementById('p-tiktok').value=p.tiktok||'';
   document.getElementById('p-whatsapp').value=p.whatsapp||'';
-  document.getElementById('p-admin-email').value=p.adminEmail||'';
   document.getElementById('p-admin-whatsapp').value=p.adminWhatsapp||'';
   document.getElementById('p-catalog-bg').value=p.catalogBg||'#e5e5e5';
   document.getElementById('p-category-bg').value=p.categoryBg||'#ffffff';
@@ -1907,6 +2002,8 @@ function applyTheme(themeId) {
 async function initPage() {
   await loadPublishedDefaults();
   syncPublishedContent();
+  if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') await window.SG_SYNC.initialize();
+  try { localStorage.removeItem('sg_password'); } catch(e) {}
   applyProfile();
   loadVisitCount();
   trackVisit();
@@ -1917,3 +2014,4 @@ initPage();
 </script>
 </body>
 </html>
+
