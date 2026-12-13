@@ -5,5 +5,5 @@ window.SG_FIREBASE_CONFIG = {
   projectId: "sam-garage-tsi",
   appId: "1:854227904974:web:03252c48fa555fb1dce39f"
 };
-window.SG_ADMIN_EMAIL = "sam.oliveira77@icloud.com";
+window.SG_ADMIN_UID = "u0RbkzBPIZX9njkINVPon4FqKKD2";
 
