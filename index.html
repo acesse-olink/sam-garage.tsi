@@ -406,7 +406,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .banner-sub{font-size:13px;opacity:.72}
 .banner-destaque>svg{width:0;height:0}
 .banner-destaque::after{display:none}
-.catalog{--catalog-bg:#e5e5e5;--category-bg:#fff;--category-text:#111;--category-active-bg:#111;--category-active-text:#fff;--product-btn-bg:#111;--product-btn-text:#fff;position:relative;width:100vw;left:50%;margin-left:-50vw;padding:34px max(22px,calc((100vw - 1180px)/2 + 22px)) 48px;background:var(--catalog-bg);color:#111;transition:background .25s}
+.catalog{--catalog-bg:#c7cbd0;--category-bg:#fff;--category-text:#111;--category-active-bg:#111;--category-active-text:#fff;--product-btn-bg:#111;--product-btn-text:#fff;position:relative;width:100vw;left:50%;margin-left:-50vw;padding:34px max(22px,calc((100vw - 1180px)/2 + 22px)) 48px;background:var(--catalog-bg);color:#111;transition:background .25s}
 .catalog::before{content:'';position:absolute;top:-13px;left:calc(50% - 13px);width:26px;height:26px;background:var(--catalog-bg);transform:rotate(45deg)}
 .catalog .divider{margin:0 0 20px}
 .catalog .divider-line{background:#d4d4d4}
@@ -554,7 +554,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 </style>
 <style>
 .catalog{isolation:isolate}
-.catalog::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.48;background:radial-gradient(60% 48% at 8% 15%,rgba(64,177,255,.25),transparent 72%),radial-gradient(55% 58% at 94% 84%,rgba(114,118,255,.18),transparent 72%),linear-gradient(118deg,transparent 44%,rgba(255,255,255,.8) 50%,transparent 56%);background-size:150% 150%,150% 150%,220% 100%;background-position:0 0,100% 100%,-120% 0;animation:catalogCinematicLight 15s ease-in-out infinite}
+.catalog::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.58;background:radial-gradient(60% 48% at 8% 15%,rgba(49,139,226,.2),transparent 72%),radial-gradient(55% 58% at 94% 84%,rgba(98,108,130,.22),transparent 72%),linear-gradient(118deg,transparent 44%,rgba(255,255,255,.38) 50%,transparent 56%);background-size:150% 150%,150% 150%,220% 100%;background-position:0 0,100% 100%,-120% 0;animation:catalogCinematicLight 11s ease-in-out infinite}
 .catalog>*{position:relative;z-index:1}
 @keyframes catalogCinematicLight{0%,100%{background-position:0 0,100% 100%,-120% 0}50%{background-position:35% 65%,70% 25%,120% 0}}
 .ml-transition{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;overflow:hidden;background:#07111d;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
@@ -845,7 +845,7 @@ body.motion-off .seasonal-effects:before,body.motion-off .seasonal-effects:after
         <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
           <p class="form-label" style="margin-bottom:10px">Cores do catálogo</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div class="form-group"><label class="form-label" for="p-catalog-bg">Fundo cinza</label><input class="form-input" id="p-catalog-bg" type="color" value="#e5e5e5" style="height:42px;padding:4px"></div>
+            <div class="form-group"><label class="form-label" for="p-catalog-bg">Fundo cinza</label><input class="form-input" id="p-catalog-bg" type="color" value="#c7cbd0" style="height:42px;padding:4px"></div>
             <div class="form-group"><label class="form-label" for="p-category-bg">Botão branco</label><input class="form-input" id="p-category-bg" type="color" value="#ffffff" style="height:42px;padding:4px"></div>
             <div class="form-group"><label class="form-label" for="p-category-active">Categoria selecionada</label><input class="form-input" id="p-category-active" type="color" value="#111111" style="height:42px;padding:4px"></div>
             <div class="form-group"><label class="form-label" for="p-product-button">Botão de produto</label><input class="form-input" id="p-product-button" type="color" value="#111111" style="height:42px;padding:4px"></div>
@@ -1231,7 +1231,7 @@ function applyCatalogColors(p) {
   var catalog=document.querySelector('.catalog');
   if (!catalog) return;
   var colors={
-    '--catalog-bg':p.catalogBg||'#e5e5e5',
+    '--catalog-bg':p.catalogBg||'#c7cbd0',
     '--category-bg':p.categoryBg||'#ffffff',
     '--category-active-bg':p.categoryActive||'#111111',
     '--product-btn-bg':p.productButton||'#111111'
@@ -2013,7 +2013,7 @@ function renderVisualTab() {
   document.getElementById('p-tiktok').value=p.tiktok||'';
   document.getElementById('p-whatsapp').value=p.whatsapp||'';
   document.getElementById('p-admin-whatsapp').value=p.adminWhatsapp||'';
-  document.getElementById('p-catalog-bg').value=p.catalogBg||'#e5e5e5';
+  document.getElementById('p-catalog-bg').value=p.catalogBg||'#c7cbd0';
   document.getElementById('p-category-bg').value=p.categoryBg||'#ffffff';
   document.getElementById('p-category-active').value=p.categoryActive||'#111111';
   document.getElementById('p-product-button').value=p.productButton||'#111111';
