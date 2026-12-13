@@ -8,9 +8,8 @@
   function clone(value) {
     return value == null ? value : JSON.parse(JSON.stringify(value));
   }
-  function normalizedEmail(value) { return String(value || '').trim().toLowerCase(); }
   function isAdmin(user) {
-    return !!user && normalizedEmail(user.email) === normalizedEmail(window.SG_ADMIN_EMAIL);
+    return !!user && String(user.uid || '') === String(window.SG_ADMIN_UID || '');
   }
   function mergeProfile(base, media) {
     var merged = Object.assign({}, base || {});
@@ -157,7 +156,7 @@
   }
 
   async function login(email, password) {
-    var result = await state.auth.signInWithEmailAndPassword(normalizedEmail(email), password);
+    var result = await state.auth.signInWithEmailAndPassword(String(email || '').trim().toLowerCase(), password);
     if (!isAdmin(result.user)) {
       await state.auth.signOut();
       throw new Error('Este e-mail não tem acesso ao admin.');
@@ -167,8 +166,9 @@
   }
 
   async function resetPassword(email) {
-    if (normalizedEmail(email) !== normalizedEmail(window.SG_ADMIN_EMAIL)) throw new Error('Use o e-mail configurado para o admin.');
-    await state.auth.sendPasswordResetEmail(normalizedEmail(email));
+    var recoveryEmail = String(email || '').trim().toLowerCase();
+    if (!recoveryEmail) throw new Error('Informe o e-mail da conta administradora.');
+    await state.auth.sendPasswordResetEmail(recoveryEmail);
   }
 
   async function changePassword(currentPassword, newPassword) {
