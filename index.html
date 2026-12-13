@@ -346,15 +346,17 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 /* CATALOGO EM GRADE */
 .page{max-width:1180px;padding-inline:22px}
 .profile{max-width:520px;margin-inline:auto}
-.top-cta{max-width:680px;margin:0 auto 22px;background:#fff;color:#101114;border:0;border-radius:28px;padding:22px 26px;box-shadow:0 16px 42px rgba(0,0,0,.25);animation:none;opacity:1;transform:none}
-.top-cta::before{display:none}
-.top-cta-title{color:#101114}
-.top-cta-sub{color:#555d66}
-.top-cta-kicker{color:#16191e}
-.top-cta-main{background:#1052ef;border-radius:999px;box-shadow:none;animation:none}
-.top-cta-main:hover{box-shadow:0 10px 22px rgba(16,82,239,.22)}
-.top-cta-ghost{border:0;background:#f0f1f3;color:#222;border-radius:999px}
-.top-cta-chip{background:#f3f4f6;border:0;border-radius:999px;color:#383b40;animation:none}
+.top-cta{max-width:680px;margin:0 auto 22px;padding:clamp(22px,4vw,34px);color:var(--text);border:1px solid rgba(255,255,255,.13);border-radius:26px;background:radial-gradient(ellipse at 100% 0%,var(--accent-glow),transparent 42%),linear-gradient(135deg,#171c23 0%,#0d1015 72%);box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06);animation:none;opacity:1;transform:none;isolation:isolate}
+.top-cta::before{inset:0;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 72%);animation:cinematicLens 10s ease-in-out infinite;z-index:-1}
+.top-cta-kicker{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:10px;letter-spacing:2.4px;margin-bottom:12px}
+.top-cta-kicker::before{content:'';width:22px;height:1px;background:currentColor;box-shadow:0 0 10px currentColor}
+.top-cta-title{max-width:560px;color:#f6f8fb;font-size:clamp(28px,4.5vw,40px);letter-spacing:-1.6px;line-height:1.05;margin-bottom:10px}
+.top-cta-sub{max-width:520px;color:#aeb7c3;font-size:14px;line-height:1.65;margin-bottom:21px}
+.top-cta-actions{display:flex;grid-template-columns:none;gap:10px}
+.top-cta-main{min-width:min(100%,260px);padding:12px 22px;background:var(--accent);border-radius:999px;box-shadow:0 8px 26px var(--accent-glow);animation:none}
+.top-cta-main:hover{box-shadow:0 12px 32px var(--accent-glow)}
+.top-cta-ghost{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:#dce3eb;border-radius:999px}
+.top-cta-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#c5ced8;animation:none}
 .socials{gap:10px;margin:4px auto 20px}
 .social-btn{width:44px;height:44px;padding:0;justify-content:center;border:0;border-radius:50%;background:#fff;color:#111;letter-spacing:0;font-size:0}
 .social-btn svg{width:19px;height:19px}
@@ -467,7 +469,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .socials{gap:10px;margin-top:2px}
 .social-btn{width:46px;height:46px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#eaf1f8;box-shadow:0 5px 16px rgba(0,0,0,.18)}
 .social-btn:hover{border-color:var(--accent);background:var(--accent);color:#fff;transform:translateY(-3px)}
-.top-cta{border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.top-cta{border-color:rgba(255,255,255,.13);box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06)}
 @media(max-width:600px){
   .page{padding-top:12px}
   .profile{padding:48px 18px 22px;border-radius:24px;margin-bottom:14px}
@@ -520,10 +522,6 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
     <h1 class="profile-name" id="mainName">Sam Garage.tsi</h1>
     <p class="profile-handle" id="mainHandle">@samgarage_tsi</p>
     <p class="profile-bio" id="mainBio">VW Polo TSI · Criador de conteudo automotivo · Dicas, produtos e upgrades</p>
-    <div class="visit-badge" id="visitBadge">
-      <span class="visit-dot"></span>
-      <span id="visitCount">0</span> visitas
-    </div>
     <div class="socials" id="mainSocials"></div>
   </header>
 
@@ -532,28 +530,22 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 
   <!-- CTA PRINCIPAL -->
   <section class="top-cta fade-up">
-    <div class="top-cta-kicker">Curadoria Sam Garage</div>
-    <h2 class="top-cta-title">Produtos e upgrades selecionados</h2>
-    <p class="top-cta-sub">Uma lista direta para encontrar acessorios, produtos de cuidado e ferramentas com visual mais limpo e escolha mais rapida.</p>
+    <div class="top-cta-kicker">Sam Garage · Catálogo</div>
+    <h2 class="top-cta-title">Seu Polo. Seu estilo.</h2>
+    <p class="top-cta-sub">Acessórios, cuidados e upgrades selecionados para quem vive a cultura automotiva.</p>
     <div class="top-cta-actions">
       <a class="top-cta-main" href="#productsSection">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        Ver produtos indicados
+        Explorar catálogo
       </a>
-      <a class="top-cta-ghost" href="https://www.instagram.com/samgarage_tsi/" target="_blank" rel="noopener">Tirar duvida</a>
-    </div>
-    <div class="top-cta-chips">
-      <span class="top-cta-chip">Detailing</span>
-      <span class="top-cta-chip">Acessorios</span>
-      <span class="top-cta-chip">Iluminacao</span>
-      <span class="top-cta-chip">Ferramentas</span>
     </div>
   </section>
 
-  <!-- LINKS RÁPIDOS -->
-  <div class="divider"><div class="divider-line"></div><span class="divider-label" id="labelRapidos">Links rapidos</span><div class="divider-line"></div></div>
-  <div id="quickLinksContainer"></div>
-  <div id="customLinksContainer"></div>
+  <!-- LINKS ADICIONAIS CONFIGURADOS NO ADMIN; OCULTOS QUANDO VAZIOS -->
+  <section id="customLinksSection" hidden>
+    <div class="divider"><div class="divider-line"></div><span class="divider-label">Links adicionais</span><div class="divider-line"></div></div>
+    <div id="customLinksContainer"></div>
+  </section>
 
   <!-- VÍDEO RECENTE -->
   <div id="videoRecenteWrap"></div>
@@ -1068,17 +1060,6 @@ function saveData(cats, prods) {
 function ls(k, def) { try { var shared = window.SG_SYNC && window.SG_SYNC.getSetting(k); if (shared !== undefined) return shared; var raw = localStorage.getItem(k); if (raw) { var local = JSON.parse(raw) || def; if (k === 'sg_profile' && local && typeof local === 'object') delete local.adminEmail; if (k === 'sg_password') return def; return local; } var src = SG_STORAGE_DEFAULTS[k]; if (src && SG_PUBLISHED_DEFAULTS[src] !== undefined) return cloneDefault(SG_PUBLISHED_DEFAULTS[src]); return def; } catch(e) { return def; } }
 function lss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} if (window.SG_SYNC && window.SG_SYNC.configured) window.SG_SYNC.saveSetting(k, v).catch(function(e){ showToast(e.message||'Erro ao sincronizar','error'); }); }
 
-// ===================== VISITS =====================
-function trackVisit() {
-  if (_adminUnlocked) return;
-  var visits = ls('sg_visits', 0) + 1;
-  lss('sg_visits', visits);
-  document.getElementById('visitCount').textContent = visits;
-}
-function loadVisitCount() {
-  document.getElementById('visitCount').textContent = ls('sg_visits', 0);
-}
-
 // ===================== PROFILE =====================
 function loadProfile() { return ls('sg_profile', {}); }
 function applyProfile() {
@@ -1318,6 +1299,8 @@ function renderCustomLinks() {
       '<div class="link-text"><div class="link-name">'+l.name+'</div>'+(l.desc?'<div class="link-desc">'+l.desc+'</div>':'')+'</div>'+
       '<div class="link-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></a>';
   }).join('');
+}
+  document.getElementById('customLinksSection').hidden = !links.length;
 }
 function renderCustomLinksAdmin() {
   var links = ls('sg_custom_links', []);
@@ -1694,10 +1677,8 @@ function selectBannerColor(c){_selectedBannerColor=c;renderBannerColorOpts();}
 // ===================== ADMIN STATS =====================
 function renderAdminStats() {
   var d=loadData();
-  var visits=ls('sg_visits',0);
   document.getElementById('adminStats').innerHTML=
     '<div class="stat-card"><div class="stat-num">'+d.prods.length+'</div><div class="stat-lbl">Produtos</div></div>'+
-    '<div class="stat-card"><div class="stat-num">'+visits+'</div><div class="stat-lbl">Visitas</div></div>';
 }
 
 // ===================== TOGGLE SWITCH =====================
@@ -1901,17 +1882,6 @@ function showToast(msg,type) {
   t.textContent=msg; t.className='toast '+(type||'success');
   void t.offsetWidth; t.classList.add('show');
   setTimeout(function(){t.classList.remove('show');},2500);
-}
-
-// ===================== QUICK LINKS =====================
-function renderQuickLinks() {
-  var p=loadProfile();
-  var ig=p.instagram||'https://www.instagram.com/samgarage_tsi/';
-  document.getElementById('quickLinksContainer').innerHTML=
-    '<a class="link-card fade-up" href="'+ig+'" target="_blank" rel="noopener">'+
-    '<div class="link-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="var(--accent)"/></svg></div>'+
-    '<div class="link-text"><div class="link-name">Instagram</div><div class="link-desc">@samgarage_tsi · Conteudo diario</div></div>'+
-    '<div class="link-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></a>';
 }
 
 var _bannerHeight = 120;
@@ -2127,10 +2097,7 @@ async function initPage() {
   if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') await window.SG_SYNC.initialize();
   try { localStorage.removeItem('sg_password'); } catch(e) {}
   applyProfile();
-  loadVisitCount();
-  trackVisit();
   renderPage();
-  renderQuickLinks();
 }
 initPage();
 </script>
