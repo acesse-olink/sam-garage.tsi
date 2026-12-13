@@ -1,20 +1,22 @@
-# Sincronização online do Sam Garage.tsi
+# Sam Garage.tsi — Firebase
 
-## Estado do Firebase
+## Estado
 
-- Projeto `sam-garage-tsi` no plano Spark.
-- Cloud Firestore `(default)` criado em `southamerica-east1` (São Paulo), modo de produção.
-- Provedor E-mail/senha ativado em Authentication.
-- App Web `Sam Garage TSI Bio` registrado; o snippet público está em `firebase-config.js`.
-- O site continua hospedado no GitHub Pages. Não habilite Firebase Hosting para esta integração.
-- Exportação/importação JSON foi removida do admin e essa alteração já está publicada.
+- Projeto Firebase `sam-garage-tsi`, plano Spark.
+- Cloud Firestore `(default)` em `southamerica-east1`.
+- Autenticação por e-mail e senha ativa.
+- App Web registrado; configuração pública no `firebase-config.js`.
+- O site usa GitHub Pages; Firebase Hosting não é necessário.
+- O banco permite leitura pública do conteúdo e gravação só pelo UID do admin.
 
-## Falta concluir no console
+## Segurança
 
-1. Em **Authentication → Usuários**, clique em **Adicionar usuário** e crie a conta do admin com `sam.oliveira77@icloud.com`. Defina a senha diretamente no Firebase; não a envie pelo chat.
-2. Em **Authentication → Configurações → Domínios autorizados**, confirme que `acesse-olink.github.io` está na lista.
-3. Em **Firestore → Regras**, publique o conteúdo de `firestore.rules`.
-4. Após isso, publique `index.html`, `firebase-config.js` e `firebase-sync.js` no branch `main` para ativar a integração.
+- O endereço de login não fica embutido na página pública. O campo pode ser lembrado localmente, por escolha, apenas neste navegador/aparelho.
+- O UID usado nas regras identifica o usuário autorizado; não substitui a senha.
+- Nunca publique senha, token ou chave de conta de serviço.
+- Se trocar ou recriar a conta administradora no Firebase, atualize `SG_ADMIN_UID` no `firebase-config.js` e a regra `isAdmin()` em `firestore.rules`.
 
-A integração usa a configuração pública do app Web. Não coloque no repositório senha de administrador, chave privada, credencial de conta de serviço nem token.
+## Sincronização
+
+`firebase-sync.js` conecta autenticação, configurações, catálogo e atualizações em tempo real. Ao alterar as regras do Firestore, atualize também `firestore.rules` no Console do Firebase e publique uma nova versão do site.
 
