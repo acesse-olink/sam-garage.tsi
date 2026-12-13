@@ -534,7 +534,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .home-floaters .market{width:56px;height:56px;border:2px solid #ffe45c;border-radius:50%;background:#ffe45c;color:#102441;font-size:26px;box-shadow:0 0 24px rgba(255,220,0,.16)}
 .home-floaters .f1{left:7%;top:104px;animation-delay:-1s}.home-floaters .f2{right:6%;top:192px;animation-delay:-3s}.home-floaters .f3{left:13%;top:380px;animation-delay:-4.6s}.home-floaters .f4{right:12%;top:458px;animation-delay:-2s}.home-floaters .f5{right:3%;top:64px;animation-delay:-5s}
 .profile,.top-cta{position:relative;z-index:1}
-@keyframes homeFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -16px;rotate:3deg}}
+@keyframes homeFloat{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -28px;rotate:5deg}}
 @media(max-width:560px){.home-floaters{width:100vw;height:540px}.home-floaters .f1{left:1%;top:90px}.home-floaters .f2{right:0;top:235px}.home-floaters .f3{left:2%;top:390px}.home-floaters .f4{right:1%;top:455px}.home-floaters .f5{right:0;top:48px}.home-floaters .coupon{width:88px;height:36px;font-size:10px}.home-floaters .coin{width:42px;height:42px;font-size:18px}.home-floaters .market{width:44px;height:44px;font-size:22px}}
 
 /* Brilho sazonal e data automática */
@@ -576,6 +576,16 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 @keyframes mlCardReveal{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes mlLogoPulse{0%,100%{transform:scale(1);box-shadow:0 0 24px rgba(255,220,0,.24)}50%{transform:scale(1.045);box-shadow:0 0 42px rgba(255,220,0,.42)}}
 @keyframes mlProgress{to{width:100%}}
+</style>
+
+<style id="visible-decoration-motion">
+.home-floaters .floater{animation:homeFloat 4.5s ease-in-out infinite!important}
+.seasonal-effects .season-particle{animation-duration:7s!important;animation-iteration-count:infinite!important}
+.seasonal-effects:before,.seasonal-effects:after{animation-duration:3.5s!important;animation-iteration-count:infinite!important}
+@media(prefers-reduced-motion:reduce){.home-floaters .floater{animation:homeFloat 4.5s ease-in-out infinite!important}.seasonal-effects .season-particle{animation-duration:7s!important;animation-iteration-count:infinite!important}.seasonal-effects:before,.seasonal-effects:after{animation-duration:3.5s!important;animation-iteration-count:infinite!important}}
+body.motion-off .home-floaters .floater{animation:homeFloat 4.5s ease-in-out infinite!important}
+body.motion-off .seasonal-effects .season-particle{animation:seasonFall 7s linear infinite!important}
+body.motion-off .seasonal-effects:before,body.motion-off .seasonal-effects:after{animation:seasonCorner 3.5s ease-in-out infinite!important}
 </style>
 </head>
 <body>
