@@ -58,11 +58,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .profile-banner-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.28) 48%,var(--bg) 100%),radial-gradient(circle at 50% 72%,transparent 0%,rgba(0,0,0,.42) 54%,rgba(0,0,0,.74) 100%)}
 .profile{text-align:center;padding:28px 0 24px;position:relative}
 .page.has-racer-banner .profile{padding-top:88px}
-.avatar-wrap{position:relative;display:inline-block;margin-bottom:15px;animation:avatarFloat 6.2s ease-in-out infinite}
-.avatar{position:relative;z-index:2;width:106px;height:106px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:block;transition:border-color .4s,box-shadow .4s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:avatarGlow 6s ease-in-out infinite}
+.avatar-wrap{position:relative;display:inline-block;margin-bottom:15px;animation:none}
+.avatar{position:relative;z-index:2;width:106px;height:106px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:block;transition:border-color .4s,box-shadow .4s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:none}
 .avatar-wrap:hover .avatar{transform:scale(1.035)}
 .profile > *:not(svg) { position: relative; z-index: 1; }
-.avatar-ring{position:absolute;z-index:3;inset:-7px;border-radius:50%;border:1.5px solid var(--accent-glow);border-top-color:var(--accent);box-shadow:0 0 18px var(--accent-glow);animation:spin 7s linear infinite,ringBreath 3s ease-in-out infinite}
+.avatar-ring{position:absolute;z-index:3;inset:-7px;border-radius:50%;border:1.5px solid var(--accent-glow);border-top-color:var(--accent);box-shadow:0 0 18px var(--accent-glow);animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes ringBreath{0%,100%{opacity:.55;inset:-6px}50%{opacity:1;inset:-9px}}
 @keyframes avatarGlow{0%,100%{box-shadow:0 0 0 rgba(58,143,240,0)}50%{box-shadow:0 0 28px var(--accent-glow)}}
