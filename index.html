@@ -1231,7 +1231,7 @@ function applyCatalogColors(p) {
   var catalog=document.querySelector('.catalog');
   if (!catalog) return;
   var colors={
-    '--catalog-bg':p.catalogBg||'#c7cbd0',
+    '--catalog-bg':(p.catalogBg&&p.catalogBg.toLowerCase()!=='#e5e5e5')?p.catalogBg:'#c7cbd0',
     '--category-bg':p.categoryBg||'#ffffff',
     '--category-active-bg':p.categoryActive||'#111111',
     '--product-btn-bg':p.productButton||'#111111'
