@@ -3,8 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email != null
-        && request.auth.token.email == 'sam.oliveira77@icloud.com';
+        && request.auth.uid == 'u0RbkzBPIZX9njkINVPon4FqKKD2';
     }
 
     // The profile, links, banner and catalogue are public bio-page content.
