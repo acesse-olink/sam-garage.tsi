@@ -364,6 +364,11 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
 .category-chip{border:0;cursor:pointer}
 .category-chip:hover,.category-chip:focus-visible,.category-chip.active{background:var(--category-active-bg);color:var(--category-active-text);transform:translateY(-2px)}
 #productsContainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#productsPagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.product-page-btn{min-width:40px;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:700 13px var(--font-b);cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.product-page-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.product-page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.product-page-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .product-group{min-width:0;margin:0 0 4px;scroll-margin-top:20px}
 .group-toggle{display:none}
 .group-body,.group-body.open{max-height:none;overflow:visible;display:grid;grid-template-columns:1fr;gap:10px}
@@ -545,6 +550,7 @@ body.theme-ocean .link-card:hover,body.theme-ocean .prod-card:hover{box-shadow:0
   <section class="catalog" aria-label="Catálogo de produtos">
     <div class="divider" id="productsSection"><div class="divider-line"></div><span class="divider-label" id="labelProdutos">Produtos indicados</span><div class="divider-line"></div></div>
     <nav class="category-filters" id="categoryFilters" aria-label="Categorias de produtos"></nav>
+    <nav id="productsPagination" aria-label="Páginas de produtos" hidden></nav>
     <div id="productsContainer"></div>
   </section>
 
@@ -949,6 +955,9 @@ const LINK_ICONS = {
 };
 let _dataCache = null;
 let _adminUnlocked = false;
+let _activeProductCategory = 'all';
+let _currentProductPage = 1;
+const PRODUCTS_PER_PAGE = 9;
 let _selectedAccent = '#3a8ff0';
 let _selectedCatColor = ACCENT_COLORS[0];
 let _selectedBannerColor = ACCENT_COLORS[0];
@@ -1153,6 +1162,7 @@ function renderProducts() {
   var allChip = document.createElement('button');
   allChip.type = 'button';
   allChip.className = 'category-chip active';
+  allChip.dataset.category = 'all';
   allChip.textContent = 'Todos';
   allChip.setAttribute('aria-pressed', 'true');
   allChip.onclick = function() { filterProducts('all', allChip); };
@@ -1164,6 +1174,7 @@ function renderProducts() {
     var chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'category-chip';
+    chip.dataset.category = cat.id;
     chip.textContent = filterLabels[cat.id] || catLabel;
     chip.setAttribute('aria-pressed', 'false');
     chip.onclick = function() { filterProducts(cat.id, chip); };
@@ -1183,16 +1194,52 @@ function renderProducts() {
       container.appendChild(card);
     });
   });
+  var selectedChip=Array.from(filters.querySelectorAll('.category-chip')).find(function(chip){return chip.dataset.category===_activeProductCategory;});
+  if (!selectedChip) { _activeProductCategory='all'; selectedChip=allChip; }
+  filterProducts(_activeProductCategory,selectedChip);
 }
 function filterProducts(category, activeChip) {
-  document.querySelectorAll('#productsContainer .prod-card').forEach(function(card) {
-    card.hidden = category !== 'all' && card.dataset.category !== category;
-  });
+  _activeProductCategory=category;
+  _currentProductPage=1;
   document.querySelectorAll('#categoryFilters .category-chip').forEach(function(chip) {
     var active = chip === activeChip;
     chip.classList.toggle('active', active);
     chip.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+  renderProductPagination();
+}
+function renderProductPagination() {
+  var cards=Array.from(document.querySelectorAll('#productsContainer .prod-card'));
+  var filtered=cards.filter(function(card){return _activeProductCategory==='all'||card.dataset.category===_activeProductCategory;});
+  var totalPages=Math.ceil(filtered.length/PRODUCTS_PER_PAGE);
+  var pagination=document.getElementById('productsPagination');
+  if (!pagination) return;
+  pagination.className='';
+  if (totalPages<2) { pagination.hidden=true; cards.forEach(function(card){card.hidden=_activeProductCategory!=='all'&&card.dataset.category!==_activeProductCategory;}); return; }
+  _currentProductPage=Math.min(Math.max(1,_currentProductPage),totalPages);
+  pagination.hidden=false;
+  pagination.className='product-pagination';
+  pagination.innerHTML='';
+  var start=(_currentProductPage-1)*PRODUCTS_PER_PAGE;
+  var end=start+PRODUCTS_PER_PAGE;
+  cards.forEach(function(card){card.hidden=true;});
+  filtered.forEach(function(card,index){card.hidden=index<start||index>=end;});
+  function addPageButton(label,page,options) {
+    var button=document.createElement('button');
+    button.type='button'; button.className='product-page-btn'+(options&&options.active?' active':'');
+    button.textContent=label; button.setAttribute('aria-label',options&&options.label||('Página '+label));
+    if (options&&options.current) button.setAttribute('aria-current','page');
+    if (options&&options.disabled) button.disabled=true;
+    button.onclick=function(){
+      _currentProductPage=page; renderProductPagination();
+      var section=document.getElementById('productsSection');
+      if (section) section.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    pagination.appendChild(button);
+  }
+  addPageButton('‹',Math.max(1,_currentProductPage-1),{disabled:_currentProductPage===1,label:'Página anterior'});
+  for (var page=1;page<=totalPages;page++) addPageButton(String(page),page,{active:page===_currentProductPage,current:page===_currentProductPage});
+  addPageButton('›',Math.min(totalPages,_currentProductPage+1),{disabled:_currentProductPage===totalPages,label:'Próxima página'});
 }
 function toggleGroup(btn) {
   var chev = btn.querySelector('.group-chevron');
