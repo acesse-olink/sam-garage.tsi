@@ -3,7 +3,7 @@
   'use strict';
 
   var settingKeys = ['sg_profile', 'sg_banner', 'sg_video', 'sg_rifa', 'sg_custom_links', 'sg_manutencao'];
-  var state = { db: null, auth: null, ready: false, catalog: null, settings: Object.create(null) };
+  var state = { db: null, auth: null, ready: false, catalog: null, productsInitialized: false, settings: Object.create(null) };
 
   function clone(value) {
     return value == null ? value : JSON.parse(JSON.stringify(value));
@@ -49,12 +49,14 @@
       ]);
       var catalogDoc = initial[0];
       var productsSnap = initial[1];
-      var categoryValue = catalogDoc.exists ? catalogDoc.data().categories : null;
+      var catalogValue = catalogDoc.exists ? catalogDoc.data() : {};
+      var categoryValue = catalogValue.categories;
+      state.productsInitialized = catalogValue.productsInitialized === true;
       if (categoryValue || !productsSnap.empty) {
         var fallback = typeof window.loadData === 'function' ? window.loadData() : { cats: [], prods: [] };
         state.catalog = {
           cats: Array.isArray(categoryValue) ? categoryValue : fallback.cats,
-          prods: productsSnap.docs.reduce(function (all, doc) { return all.concat(doc.data().products || []); }, [])
+          prods: productsSnap.empty && !state.productsInitialized ? fallback.prods : productsSnap.docs.reduce(function (all, doc) { return all.concat(doc.data().products || []); }, [])
         };
       }
       initial[2].forEach(function (doc, index) {
@@ -66,12 +68,15 @@
       catalogRef.onSnapshot(function (snap) {
         if (!snap.exists && !state.catalog) return;
         var fallback = state.catalog || (typeof window.loadData === 'function' ? window.loadData() : { cats: [], prods: [] });
+        state.productsInitialized = snap.exists && snap.data().productsInitialized === true;
         state.catalog = { cats: snap.exists && Array.isArray(snap.data().categories) ? snap.data().categories : fallback.cats, prods: fallback.prods };
         renderRemoteChange('catalog');
       }, reportError);
       state.db.collection('productChunks').onSnapshot(function (snap) {
         var fallback = state.catalog || (typeof window.loadData === 'function' ? window.loadData() : { cats: [], prods: [] });
-        state.catalog = { cats: fallback.cats, prods: snap.docs.reduce(function (all, doc) { return all.concat(doc.data().products || []); }, []) };
+        var products = snap.docs.reduce(function (all, doc) { return all.concat(doc.data().products || []); }, []);
+        if (snap.empty && !state.productsInitialized) products = fallback.prods;
+        state.catalog = { cats: fallback.cats, prods: products };
         renderRemoteChange('catalog');
       }, reportError);
       settingKeys.forEach(function (key) {
@@ -123,6 +128,7 @@
   async function saveCatalog(cats, products) {
     requireAdmin();
     state.catalog = { cats: clone(cats), prods: clone(products) };
+    state.productsInitialized = true;
     try {
       localStorage.setItem('sg_cats', JSON.stringify(cats));
       localStorage.setItem('sg_prods', JSON.stringify(products));
@@ -139,7 +145,7 @@
     if (current.length) chunks.push(current);
     var writes = chunks.map(function (items, index) { return { type: 'set', ref: db.collection('productChunks').doc('chunk-' + index), value: { products: items } }; });
     existing.docs.forEach(function (doc) { if (Number(doc.id.slice(6)) >= chunks.length) writes.push({ type: 'delete', ref: doc.ref }); });
-    await db.collection('content').doc('catalog').set({ categories: cats, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    await db.collection('content').doc('catalog').set({ categories: cats, productsInitialized: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     for (var index = 0; index < writes.length; index += 450) {
       var batch = db.batch();
       writes.slice(index, index + 450).forEach(function (write) {
@@ -177,10 +183,12 @@
     requireAdmin();
     var catalogRef = state.db.collection('content').doc('catalog');
     var result = await Promise.all([catalogRef.get(), state.db.collection('productChunks').limit(1).get()]);
-    if (result[0].exists || !result[1].empty) return;
+    var catalogData = result[0].exists ? result[0].data() : {};
+    if (!result[1].empty || catalogData.productsInitialized === true) return;
     var data = typeof window.loadData === 'function' ? window.loadData() : null;
     if (!data) return;
     await saveCatalog(data.cats || [], data.prods || []);
+    if (result[0].exists) return;
     for (var i = 0; i < settingKeys.length; i++) {
       var key = settingKeys[i];
       var current = typeof window.ls === 'function' ? window.ls(key, key === 'sg_custom_links' ? [] : {}) : undefined;
