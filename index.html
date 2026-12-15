@@ -1255,7 +1255,7 @@ let SG_PUBLISHED_DEFAULTS = null;
 const SG_STORAGE_DEFAULTS = {sg_profile:'profile',sg_banner:'banner',sg_video:'video',sg_rifa:'rifa',sg_custom_links:'customLinks',sg_manutencao:'manutencao'};
 async function loadPublishedDefaults() {
   try {
-    var res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+    var res = await fetch('data.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('data.json not found');
     SG_PUBLISHED_DEFAULTS = await res.json();
   } catch(e) {
