@@ -772,7 +772,7 @@ body.motion-off .seasonal-effects:before,body.motion-off .seasonal-effects:after
 .catalog.catalog-is-hidden{display:none!important}.simple-cart-cta.cart-is-hidden{display:none!important}
 </style>
 <section class="simple-cart-cta" aria-label="Acesso aos produtos">
-  <a class="cart-picture-button" id="catalogJumpButton" href="#productsSection" aria-label="Carrinho de compras: toque para ver os produtos">
+  <a class="cart-picture-button" id="catalogJumpButton" href="produtos.html" aria-label="Carrinho de compras: toque para ver os produtos">
     <img src="assets/shopping-cart-3d.svg?v=b0112021" alt="Carrinho de compras com produtos">
     <span class="cart-picture-hint">TOQUE NO CARRINHO PARA VER OS PRODUTOS</span>
   </a>
@@ -2478,9 +2478,6 @@ initPage();
 (()=>{const layer=document.querySelector('.catalog-effects');if(!layer||!Element.prototype.animate)return;const orbs=layer.querySelectorAll('.catalog-orb');orbs.forEach((orb,i)=>orb.animate(i===0?[{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42},{transform:'translate3d(22%,18%,0) scale(1.12)',opacity:.82},{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42}]:[{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4},{transform:'translate3d(-22%,-16%,0) scale(.9)',opacity:.76},{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4}],{duration:9200+i*2100,iterations:Infinity,easing:'ease-in-out',delay:-i*1700}));const beam=layer.querySelector('.catalog-light-beam');if(beam)beam.animate([{transform:'translate3d(-120vw,0,0) skewX(-20deg)',opacity:0},{transform:'translate3d(-30vw,0,0) skewX(-20deg)',opacity:.82,offset:.42},{transform:'translate3d(120vw,0,0) skewX(-20deg)',opacity:0}],{duration:7200,iterations:Infinity,easing:'ease-in-out',delay:-1300})})();
 </script>
 
-<script id="cart-reveals-catalog">
-(()=>{const button=document.getElementById('catalogJumpButton'),cart=document.querySelector('.simple-cart-cta'),catalog=document.querySelector('.catalog'),target=document.getElementById('productsSection');if(!button||!cart||!catalog||!target)return;button.setAttribute('aria-expanded','false');button.addEventListener('click',event=>{event.preventDefault();catalog.classList.remove('catalog-is-hidden');cart.classList.add('cart-is-hidden');cart.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','true');history.replaceState(null,'','#productsSection');requestAnimationFrame(()=>target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}))})})();
-</script>
 </body>
 </html>
 
