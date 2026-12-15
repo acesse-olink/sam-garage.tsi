@@ -755,16 +755,19 @@ body.motion-off .seasonal-effects:before,body.motion-off .seasonal-effects:after
   <div id="bannerDestaqueWrap"></div>
 
   <style id="simple-cart-catalog-button">
-.simple-cart-cta{display:flex;justify-content:center;padding:24px 16px 30px}
-.simple-cart-cta .top-cta-main{min-width:min(100%,280px);min-height:48px;border-radius:999px;box-shadow:0 8px 26px var(--accent-glow);transition:transform .2s ease,box-shadow .2s ease}
-.simple-cart-cta .top-cta-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--accent-glow)}
-.simple-cart-cta .top-cta-main svg{width:22px;height:22px;animation:none}
-@media(prefers-reduced-motion:reduce){.simple-cart-cta .top-cta-main{transition:none}}
+.simple-cart-cta{display:flex;justify-content:center;padding:18px 16px 28px}
+.cart-picture-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:min(92vw,390px);min-height:230px;padding:12px 18px 16px;border:1px solid rgba(102,190,255,.25);border-radius:26px;background:radial-gradient(ellipse at 50% 68%,rgba(43,139,224,.2),rgba(10,17,27,.32) 68%);color:#eaf5ff;text-align:center;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cart-picture-button:hover{transform:translateY(-3px);border-color:rgba(102,190,255,.7);box-shadow:0 14px 38px rgba(33,131,219,.22)}
+.cart-picture-button img{display:block;width:min(100%,330px);height:190px;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.28));transition:transform .25s ease}
+.cart-picture-button:hover img{transform:scale(1.035)}
+.cart-picture-hint{font:700 12px/1.3 var(--font-c,Arial,sans-serif);letter-spacing:.08em;color:#bcdfff}
+@media(max-width:560px){.cart-picture-button{min-height:200px}.cart-picture-button img{height:158px}.cart-picture-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cart-picture-button,.cart-picture-button img{transition:none}}
 </style>
 <section class="simple-cart-cta" aria-label="Acesso aos produtos">
-  <a class="top-cta-main" id="catalogJumpButton" href="#productsSection">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2.3 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-    <span>Carrinho</span>
+  <a class="cart-picture-button" id="catalogJumpButton" href="#productsSection" aria-label="Carrinho de compras: toque para ver os produtos">
+    <img src="assets/shopping-cart-3d.svg?v=b0112021" alt="Carrinho de compras com produtos">
+    <span class="cart-picture-hint">TOQUE NO CARRINHO PARA VER OS PRODUTOS</span>
   </a>
 </section>
 <section class="legacy-cta-settings" id="topCta" hidden aria-hidden="true">
