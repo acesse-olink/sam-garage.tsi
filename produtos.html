@@ -1530,6 +1530,12 @@ function renderProductPagination() {
   if (!pagination) return;
   if (empty) empty.hidden=filtered.length>0;
   pagination.className='';
+  if (_activeProductCategory==='all') {
+    pagination.hidden=true;
+    pagination.innerHTML='';
+    cards.forEach(function(card){card.hidden=filtered.indexOf(card)===-1;});
+    return;
+  }
   if (totalPages<2) {
     pagination.hidden=true;
     pagination.innerHTML='';
