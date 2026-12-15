@@ -754,25 +754,19 @@ body.delivery-intro .catalog{display:none!important}
   <!-- BANNER DESTAQUE -->
   <div id="bannerDestaqueWrap"></div>
 
-  <!-- EXPERIÊNCIA INTERATIVA: ENTREGA, CARRO E CATÁLOGO -->
-<section class="delivery-hero" id="deliveryExperience" aria-label="Entrega interativa Sam Garage">
-  <div class="delivery-copy">
-    <span class="delivery-kicker"><i></i> ENTREGA ESPECIAL</span>
-    <h2>Seu próximo upgrade chegou.</h2>
-    <p>Sua compra chegou na garagem. Toque no carrinho para receber.</p>
-  </div>
-  <div class="delivery-scene delivery-scene-illustrated" id="deliveryScene">
-    <div class="box-landing-glow" aria-hidden="true"></div>
-    <div class="cart-speedlines" aria-hidden="true"><i></i><i></i><i></i></div>
-    <button class="delivery-package delivery-art-button" id="deliveryPackage" type="button" disabled aria-label="Carrinho de compras chegando" onclick="beginGarageDelivery()">
-      <img class="delivery-hero-art delivery-cart-art" src="assets/shopping-cart-3d.svg?v=b0112021" alt="Carrinho de compras metálico com caixas" fetchpriority="high">
-      <span class="package-ready-label">TOQUE NO CARRINHO PARA RECEBER</span>
-      <span class="package-spark" aria-hidden="true">✦</span>
-    </button>
-    <button class="trunk-catalog-button" id="trunkCatalogButton" type="button" onclick="openCatalogFromTrunk()" hidden><span class="meli-mark">ML</span> EXPLORAR CATÁLOGO</button>
-  </div>
+  <style id="simple-cart-catalog-button">
+.simple-cart-cta{display:flex;justify-content:center;padding:24px 16px 30px}
+.simple-cart-cta .top-cta-main{min-width:min(100%,280px);min-height:48px;border-radius:999px;box-shadow:0 8px 26px var(--accent-glow);transition:transform .2s ease,box-shadow .2s ease}
+.simple-cart-cta .top-cta-main:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--accent-glow)}
+.simple-cart-cta .top-cta-main svg{animation:none}
+@media(prefers-reduced-motion:reduce){.simple-cart-cta .top-cta-main{transition:none}}
+</style>
+<section class="simple-cart-cta" aria-label="Acesso aos produtos">
+  <a class="top-cta-main" id="catalogJumpButton" href="#productsSection">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2.3 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+    <span>Ver produtos</span>
+  </a>
 </section>
-<div class="scene-blur" id="sceneBlur" aria-hidden="true" hidden></div>
 <section class="legacy-cta-settings" id="topCta" hidden aria-hidden="true">
     <div class="top-cta-kicker" id="ctaEyebrow">Sam Garage · Catálogo</div>
     <h2 class="top-cta-title" id="ctaTitle">Encontre seu próximo upgrade.</h2>
@@ -2473,9 +2467,7 @@ initPage();
 <script id="catalog-cinematic-motion">
 (()=>{const layer=document.querySelector('.catalog-effects');if(!layer||!Element.prototype.animate)return;const orbs=layer.querySelectorAll('.catalog-orb');orbs.forEach((orb,i)=>orb.animate(i===0?[{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42},{transform:'translate3d(22%,18%,0) scale(1.12)',opacity:.82},{transform:'translate3d(-4%,0,0) scale(.88)',opacity:.42}]:[{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4},{transform:'translate3d(-22%,-16%,0) scale(.9)',opacity:.76},{transform:'translate3d(8%,4%,0) scale(1.08)',opacity:.4}],{duration:9200+i*2100,iterations:Infinity,easing:'ease-in-out',delay:-i*1700}));const beam=layer.querySelector('.catalog-light-beam');if(beam)beam.animate([{transform:'translate3d(-120vw,0,0) skewX(-20deg)',opacity:0},{transform:'translate3d(-30vw,0,0) skewX(-20deg)',opacity:.82,offset:.42},{transform:'translate3d(120vw,0,0) skewX(-20deg)',opacity:0}],{duration:7200,iterations:Infinity,easing:'ease-in-out',delay:-1300})})();
 </script>
-<script id="delivery-experience-script">
-(()=>{const hero=document.getElementById('deliveryExperience'),delivery=document.getElementById('deliveryScene'),blur=document.getElementById('sceneBlur'),pkg=document.getElementById('deliveryPackage'),cta=document.getElementById('trunkCatalogButton'),catalog=document.querySelector('.catalog');if(!hero||!delivery||!blur||!pkg||!cta||!catalog)return;let busy=false;pkg.disabled=true;const art=hero.querySelector('.delivery-cart-art');if(art){delivery.classList.add('is-arriving');const arrival=art.animate([{opacity:0,filter:'blur(14px)',transform:'translate3d(115vw,16px,0) rotate(5deg) scale(.76)'},{opacity:1,filter:'blur(0)',transform:'translate3d(-12px,-7px,0) rotate(-1.4deg) scale(1.04)',offset:.78},{opacity:1,filter:'blur(0)',transform:'translate3d(0,0,0) rotate(0deg) scale(1, .96)',offset:.9},{opacity:1,filter:'blur(0)',transform:'translate3d(0,0,0) rotate(0deg) scale(1)'}],{duration:2300,easing:'cubic-bezier(.18,.76,.26,1)',fill:'forwards'});arrival.onfinish=()=>{delivery.classList.remove('is-arriving');pkg.disabled=false;pkg.classList.add('is-settled');pkg.setAttribute('aria-label','Toque no carrinho para receber');document.getElementById('deliveryHint').textContent='Toque no carrinho para receber'};}window.beginGarageDelivery=()=>{if(busy||pkg.disabled||pkg.classList.contains('is-delivered'))return;busy=true;pkg.disabled=true;pkg.classList.add('is-delivered');pkg.setAttribute('aria-label','Pedido recebido');blur.hidden=false;blur.animate([{opacity:0,backdropFilter:'blur(0px)'},{opacity:1,backdropFilter:'blur(10px)'}],{duration:340,easing:'ease-out',fill:'forwards'}).onfinish=()=>{if(art)art.animate([{transform:'scale(1)'},{transform:'scale(1.04,.96) translateY(-6px)'},{transform:'scale(1) translateY(0)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});cta.hidden=false;cta.animate([{opacity:0,filter:'blur(8px)',transform:'translate(-50%,24px) scale(.86)'},{opacity:1,filter:'blur(0)',transform:'translate(-50%,-5px) scale(1.04)',offset:.76},{opacity:1,filter:'blur(0)',transform:'translate(-50%,0) scale(1)'}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});blur.animate([{opacity:1,backdropFilter:'blur(10px)'},{opacity:0,backdropFilter:'blur(0px)'}],{duration:620,easing:'ease-out',fill:'forwards'}).onfinish=()=>{blur.hidden=true;busy=false}}};window.openCatalogFromTrunk=()=>{if(!pkg.classList.contains('is-delivered'))return;cta.disabled=true;hero.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(8px)',transform:'scale(.98)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{document.body.classList.remove('delivery-intro');setTimeout(()=>{catalog.animate([{opacity:0,filter:'blur(12px)',transform:'translateY(24px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'});document.getElementById('productsSection').scrollIntoView({behavior:'smooth',block:'start'});hero.hidden=true},100)}};const src=document.getElementById('ctaButtonText');if(src){const sync=()=>{cta.querySelector('.meli-mark').textContent='ML';const label=src.textContent.trim();cta.lastChild.textContent=' '+label.toUpperCase()};sync();new MutationObserver(sync).observe(src,{characterData:true,childList:true,subtree:true})}})();
-</script>
+
 </body>
 </html>
 
