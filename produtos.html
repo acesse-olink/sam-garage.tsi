@@ -720,6 +720,11 @@ body.catalog-page .page{max-width:none;padding:0 0 48px}
 body.catalog-page .catalog{margin-top:0}
 @media(max-width:560px){.catalog-page-header{padding:14px 16px;font-size:10px}.catalog-page-header a{padding:8px 10px}}
 </style>
+<script defer src="./firebase-config.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script defer src="./firebase-sync.js"></script>
 </head>
 <body class="catalog-page">
 <div class="stripe"></div>
@@ -2421,33 +2426,6 @@ function previewMotionIntensity(value) {
 }
 
 // ===================== INIT =====================
-async function loadCatalogFirebaseInBackground() {
-  try {
-    var sources = [
-      './firebase-config.js',
-      'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js',
-      'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js',
-      'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js',
-      './firebase-sync.js'
-    ];
-    for (var i = 0; i < sources.length; i++) {
-      await new Promise(function(resolve) {
-        var script = document.createElement('script');
-        script.src = sources[i];
-        script.onload = resolve;
-        script.onerror = resolve;
-        document.head.appendChild(script);
-      });
-    }
-    if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') {
-      await window.SG_SYNC.initialize();
-      applyProfile();
-      renderPage();
-    }
-  } catch (e) {
-    console.warn('Sincronização online indisponível; mantendo o catálogo publicado.', e);
-  }
-}
 async function initPage() {
   if (document.body.classList.contains('catalog-page')) {
     applyProfile();
@@ -2457,7 +2435,21 @@ async function initPage() {
       applyProfile();
       renderPage();
     });
-    loadCatalogFirebaseInBackground();
+    var initCatalogSync = function() {
+      if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') {
+        window.SG_SYNC.initialize().then(function() {
+          applyProfile();
+          renderPage();
+        }).catch(function(e) {
+          console.warn('Sincronização online indisponível; mantendo o catálogo publicado.', e);
+        });
+      }
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCatalogSync, { once: true });
+    } else {
+      initCatalogSync();
+    }
     return;
   }
   await loadPublishedDefaults();
