@@ -1228,11 +1228,6 @@ body.catalog-page .catalog{margin-top:0}
   </div>
 </div>
 
-<script src="./firebase-config.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="./firebase-sync.js"></script>
 <script>
 // ===================== CONSTANTS / STATE =====================
 const ACCENT_COLORS = ['#3a8ff0','#3adf8a','#e8c840','#e83a3a','#9b7aff','#f06a3a','#60d0ff','#ff6eb4'];
@@ -1266,7 +1261,7 @@ let SG_PUBLISHED_DEFAULTS = null;
 const SG_STORAGE_DEFAULTS = {sg_profile:'profile',sg_banner:'banner',sg_video:'video',sg_rifa:'rifa',sg_custom_links:'customLinks',sg_manutencao:'manutencao'};
 async function loadPublishedDefaults() {
   try {
-    var res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+    var res = await fetch('data.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('data.json not found');
     SG_PUBLISHED_DEFAULTS = await res.json();
   } catch(e) {
@@ -1487,7 +1482,7 @@ function renderProducts() {
       card.href = p.link;
       card.target = '_blank';
       card.rel = 'noopener';
-      card.innerHTML = (p.img?'<img class="prod-img" loading="lazy" src="'+p.img+'" alt="'+p.name+'">'
+      card.innerHTML = (p.img?'<img class="prod-img" loading="lazy" decoding="async" src="'+p.img+'" alt="'+p.name+'">'
         :'<div class="prod-img-placeholder"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>')+
         '<div class="prod-text"><div class="prod-name">'+p.name+'</div><div class="prod-cat">'+catLabel+'</div>'+(p.desc?'<div class="link-desc" style="margin-top:2px">'+p.desc+'</div>':'')+'</div>'+
         '<div class="prod-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>';
@@ -2426,7 +2421,45 @@ function previewMotionIntensity(value) {
 }
 
 // ===================== INIT =====================
+async function loadCatalogFirebaseInBackground() {
+  try {
+    var sources = [
+      './firebase-config.js',
+      'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js',
+      'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js',
+      'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js',
+      './firebase-sync.js'
+    ];
+    for (var i = 0; i < sources.length; i++) {
+      await new Promise(function(resolve) {
+        var script = document.createElement('script');
+        script.src = sources[i];
+        script.onload = resolve;
+        script.onerror = resolve;
+        document.head.appendChild(script);
+      });
+    }
+    if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') {
+      await window.SG_SYNC.initialize();
+      applyProfile();
+      renderPage();
+    }
+  } catch (e) {
+    console.warn('Sincronização online indisponível; mantendo o catálogo publicado.', e);
+  }
+}
 async function initPage() {
+  if (document.body.classList.contains('catalog-page')) {
+    applyProfile();
+    renderPage();
+    loadPublishedDefaults().then(function() {
+      syncPublishedContent();
+      applyProfile();
+      renderPage();
+    });
+    loadCatalogFirebaseInBackground();
+    return;
+  }
   await loadPublishedDefaults();
   syncPublishedContent();
   if (window.SG_SYNC && typeof window.SG_SYNC.initialize === 'function') await window.SG_SYNC.initialize();
